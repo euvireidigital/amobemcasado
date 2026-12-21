@@ -1,0 +1,1825 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amo Bem Casado — Confeitaria Artesanal para Casamentos e Eventos</title>
+
+  <!-- Tipografia Nupcial Editorial -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Configura a paleta da marca e as fontes utilizadas no site
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            marca: {
+              branco: '#FFFFFF',
+              creme: '#FAF7F2',
+              marfim: '#F4EFE6',
+              areia: '#E8DFD0',
+              indigo: '#261875',
+              indigoEscuro: '#1B1057',
+              dourado: '#B38D45',
+              douradoClaro: '#D9BC7E',
+              texto: '#28231E',
+              suave: '#6D645B'
+            }
+          },
+          fontFamily: {
+            serifa: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Barra de rolagem refinada */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FAF7F2;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #C5A059;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #261875;
+    }
+
+    /* Faixas Fotográficas em Paralaxe Suave */
+    .faixa-paralaxe {
+      position: relative;
+      overflow: hidden;
+      background-position: center;
+      background-size: cover;
+      background-repeat: no-repeat;
+    }
+    @media (min-width: 1024px) {
+      .faixa-paralaxe-fixa {
+        background-attachment: fixed;
+      }
+    }
+
+    /* Revelação suave ao rolar a página */
+    .revelar-bloco {
+      opacity: 0;
+      transform: translateY(26px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .revelar-bloco.visivel {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Textura realista do Papel Crepom Importado 140g com veios verticais */
+    .textura-crepom {
+      background-image:
+        repeating-linear-gradient(
+          90deg,
+          rgba(255, 255, 255, 0.20) 0px,
+          rgba(255, 255, 255, 0.20) 1px,
+          rgba(0, 0, 0, 0.08) 1px,
+          rgba(0, 0, 0, 0.08) 2.5px,
+          rgba(255, 255, 255, 0.14) 2.5px,
+          rgba(255, 255, 255, 0.14) 4px
+        ),
+        repeating-linear-gradient(
+          180deg,
+          rgba(0, 0, 0, 0.03) 0px,
+          rgba(255, 255, 255, 0.05) 6px,
+          rgba(0, 0, 0, 0.03) 12px
+        );
+    }
+
+    /* Brilho acetinado realista das Fitas de Cetim */
+    .textura-cetim {
+      background-image: linear-gradient(
+        90deg,
+        rgba(0, 0, 0, 0.14) 0%,
+        rgba(255, 255, 255, 0.34) 38%,
+        rgba(255, 255, 255, 0.12) 65%,
+        rgba(0, 0, 0, 0.16) 100%
+      );
+    }
+
+    /* Barra deslizante de quantidade (50 a 500 de 25 em 25) */
+    input[type="range"].barra-qtd {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 8px;
+      border-radius: 9999px;
+      background: #E8DFD0;
+      outline: none;
+    }
+    input[type="range"].barra-qtd::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #261875;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 12px rgba(38, 24, 117, 0.35);
+      cursor: pointer;
+      transition: transform 0.2s ease, background-color 0.2s ease;
+    }
+    input[type="range"].barra-qtd::-webkit-slider-thumb:hover {
+      transform: scale(1.12);
+      background: #C5A059;
+    }
+    input[type="range"].barra-qtd::-moz-range-thumb {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #261875;
+      border: 3px solid #FFFFFF;
+      box-shadow: 0 4px 12px rgba(38, 24, 117, 0.35);
+      cursor: pointer;
+    }
+
+    /* Acordeão de Perguntas Frequentes */
+    .acordeao-conteudo {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .item-faq.aberto .acordeao-conteudo {
+      grid-template-rows: 1fr;
+    }
+    .acordeao-interno {
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="bg-marca-branco text-marca-texto font-sans antialiased selection:bg-marca-indigo selection:text-white overflow-x-hidden">
+
+  <!-- ===================================================================== -->
+  <!-- 1. HERO EM TELA CHEIA (ESTÉTICA CLARA EM BRANCO E CREME)               -->
+  <!-- ===================================================================== -->
+  <section
+    id="inicio"
+    class="faixa-paralaxe faixa-paralaxe-fixa min-h-screen py-12 sm:py-14 flex items-center relative bg-marca-creme"
+    style="background-image: url('https://images.unsplash.com/photo-1519225421980-715cb0215aed?auto=format&fit=crop&w=2200&q=85');"
+  >
+    <!-- Véu Nupcial Luminoso -->
+    <div class="absolute inset-0 bg-gradient-to-b from-marca-branco/45 via-marca-creme/35 to-marca-branco/60"></div>
+
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center flex flex-col items-center">
+      <!-- Logomarca Circular em Destaque no Topo da Abertura (50% maior, sem aro branco e sem empurrar o layout) -->
+      <div class="w-36 h-36 sm:w-44 sm:h-44 rounded-full bg-marca-indigo shadow-lg mb-4 overflow-hidden flex items-center justify-center">
+        <img
+          src="Logo Vazado.png"
+          alt="Logomarca Amo Bem Casado"
+          class="w-full h-full object-cover scale-[1.03]"
+          onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+        />
+        <svg viewBox="0 0 260 260" class="w-full h-full hidden" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Logomarca Amo Bem Casado">
+          <circle cx="130" cy="130" r="128" fill="#261875" />
+          <g fill="#FFFFFF" font-family="'Arial Rounded MT Bold', 'Plus Jakarta Sans', sans-serif" font-weight="900">
+            <rect x="52" y="34" width="42" height="60" rx="20" />
+            <circle cx="73" cy="56" r="9" fill="#261875" />
+            <rect x="65" y="74" width="16" height="22" rx="7" fill="#261875" />
+            <rect x="98" y="37" width="56" height="48" rx="8" />
+            <rect x="114" y="53" width="8" height="34" rx="4" fill="#261875" />
+            <rect x="130" y="53" width="8" height="34" rx="4" fill="#261875" />
+            <rect x="122" y="35" width="8" height="14" rx="4" fill="#261875" />
+            <rect x="158" y="37" width="54" height="76" rx="26" />
+            <rect x="177" y="58" width="16" height="34" rx="8" fill="#261875" />
+            <rect x="26" y="99" width="70" height="70" rx="14" />
+            <rect x="47" y="114" width="24" height="13" rx="6" fill="#261875" />
+            <rect x="47" y="140" width="26" height="14" rx="7" fill="#261875" />
+            <rect x="86" y="128" width="14" height="11" rx="4" fill="#261875" />
+            <rect x="101" y="94" width="55" height="62" rx="10" />
+            <rect x="122" y="110" width="36" height="10" rx="5" fill="#261875" />
+            <rect x="122" y="131" width="36" height="10" rx="5" fill="#261875" />
+            <rect x="160" y="117" width="50" height="44" rx="8" />
+            <rect x="174" y="132" width="7" height="31" rx="3.5" fill="#261875" />
+            <rect x="188" y="132" width="7" height="31" rx="3.5" fill="#261875" />
+            <rect x="181" y="115" width="7" height="13" rx="3.5" fill="#261875" />
+            <rect x="43" y="175" width="35" height="36" rx="14" />
+            <rect x="57" y="187" width="24" height="12" rx="5" fill="#261875" />
+            <rect x="81" y="175" width="34" height="36" rx="14" />
+            <circle cx="98" cy="187" r="5.5" fill="#261875" />
+            <rect x="93" y="199" width="10" height="14" rx="4" fill="#261875" />
+            <rect x="118" y="175" width="33" height="36" rx="11" />
+            <rect x="131" y="184" width="22" height="5" rx="2.5" fill="#261875" />
+            <rect x="116" y="196" width="22" height="5" rx="2.5" fill="#261875" />
+            <rect x="155" y="167" width="44" height="54" rx="20" />
+            <circle cx="177" cy="186" r="7" fill="#261875" />
+            <rect x="171" y="203" width="12" height="20" rx="5" fill="#261875" />
+            <rect x="103" y="216" width="22" height="29" rx="7" />
+            <rect x="110" y="223" width="8" height="15" rx="4" fill="#261875" />
+            <rect x="129" y="216" width="22" height="29" rx="11" />
+            <rect x="136" y="223" width="8" height="15" rx="4" fill="#261875" />
+          </g>
+        </svg>
+      </div>
+
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-marca-branco/95 border border-marca-areia text-[11px] uppercase tracking-[0.24em] text-marca-dourado font-semibold mb-4 shadow-xs">
+        Confeitaria Artesanal &bull; Mogi das Cruzes - SP
+      </span>
+
+      <!-- Quadro Branco Translúcido com Bordas Arredondadas (20% branco, sem efeito de vidro) -->
+      <div class="bg-white/20 rounded-[2rem] px-6 py-6 sm:px-12 sm:py-8 shadow-sm mb-6 max-w-3xl">
+        <h1 class="font-serifa text-4xl sm:text-6xl lg:text-[62px] font-medium text-marca-texto leading-[1.08] tracking-tight mb-4">
+          O doce símbolo de união,<br />
+          <span class="italic text-marca-indigo font-normal">feito à mão para celebrar o amor.</span>
+        </h1>
+
+        <p class="text-base sm:text-lg text-marca-suave max-w-2xl mx-auto leading-relaxed font-normal">
+          Massa leve assada artesanalmente, recheio generoso de doce de leite cremoso e acabamento impecável em <strong>papel crepom importado 140g</strong> com <strong>fitas de cetim</strong> personalizadas na paleta do seu evento.
+        </p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+        <a
+          href="#calculadora"
+          class="w-full sm:w-auto px-9 py-4 rounded-full bg-marca-indigo hover:bg-marca-indigoEscuro text-white text-xs uppercase tracking-[0.2em] font-semibold transition-all shadow-lg"
+        >
+          Simular Orçamento
+        </a>
+
+        <a
+          href="#degustacao"
+          class="w-full sm:w-auto px-9 py-4 rounded-full bg-marca-branco hover:bg-marca-marfim text-marca-texto border border-marca-areia text-xs uppercase tracking-[0.2em] font-semibold transition-all"
+        >
+          Caixa de Degustação &bull; R$ 42
+        </a>
+      </div>
+    </div>
+
+    <!-- Transição Orgânica Curva -->
+    <div class="absolute bottom-0 inset-x-0 pointer-events-none leading-none">
+      <svg viewBox="0 0 1440 60" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-full h-8 sm:h-14">
+        <path d="M0 60H1440V20C1140 58 300 58 0 20V60Z" fill="#FFFFFF" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 2. APRESENTAÇÃO DO ATELIÊ (ESTÉTICA EDITORIAL CLARA)                  -->
+  <!-- ===================================================================== -->
+  <section id="apresentacao" class="py-10 sm:py-14 bg-marca-branco">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center revelar-bloco">
+      <div class="lg:col-span-6 space-y-6">
+        <span class="text-xs uppercase tracking-[0.26em] text-marca-dourado font-semibold block">
+          Tradição, Afeto &amp; Acabamento
+        </span>
+        <h2 class="font-serifa text-3xl sm:text-5xl text-marca-texto leading-tight">
+          Cada bem-casado carrega uma bênção de felicidade aos noivos.
+        </h2>
+        <p class="text-marca-suave text-base sm:text-lg leading-relaxed font-light">
+          Na <strong>Amo Bem Casado</strong>, unimos duas metades macias de pão-de-ló artesanal com doce de leite cozido no ponto certo, banhadas em calda delicada e embaladas uma a uma em celofane protetor, papel crepom importado 140g, laço de cetim e selo da nossa marca.
+        </p>
+
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-marca-areia text-center">
+          <div class="flex flex-col items-center">
+            <span class="font-serifa text-3xl sm:text-4xl text-marca-indigo font-semibold block">48 Cores</span>
+            <span class="text-xs text-marca-suave">Papel importado 140g</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <span class="font-serifa text-3xl sm:text-4xl text-marca-indigo font-semibold block">70 Cores</span>
+            <span class="text-xs text-marca-suave">Fitas de cetim</span>
+          </div>
+          <div class="flex flex-col items-center">
+            <span class="font-serifa text-3xl sm:text-4xl text-marca-indigo font-semibold block">100%</span>
+            <span class="text-xs text-marca-suave">Feito sob encomenda</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6">
+        <div class="rounded-[2rem] overflow-hidden border border-marca-areia bg-marca-creme shadow-lg aspect-[4/3]">
+          <img
+            src="aliancas.jpg"
+            alt="Noivos colocando a aliança dourada ao ar livre"
+            class="w-full h-full object-cover"
+            onerror="this.src='https://placehold.co/800x600/FAF7F2/261875?text=Troca+de+Aliancas';"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 3. CARROSSEL VISUAL: CARTELAS DE CORES & GALERIA DO ATELIÊ            -->
+  <!-- ===================================================================== -->
+  <section id="cartelas-galeria" class="py-12 sm:py-16 bg-marca-creme relative border-y border-marca-areia/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 lg:px-10">
+      <div class="text-center max-w-3xl mx-auto mb-12 revelar-bloco">
+        <span class="text-xs uppercase tracking-[0.26em] text-marca-dourado font-semibold block mb-3">
+          Escolha Visualmente Antes de Calcular
+        </span>
+        <h2 class="font-serifa text-3xl sm:text-5xl text-marca-texto mb-4">
+          Cartelas de Cores &amp; Galeria do Ateliê
+        </h2>
+        <p class="text-marca-suave text-sm sm:text-base font-light leading-relaxed">
+          Navegue pelas cartelas oficiais do <strong>Papel Crepom Importado 140g</strong> e das <strong>Fitas de Cetim</strong>, além de fotos reais das nossas caixas. Ao tocar em qualquer amostra de cor, ela já fica selecionada automaticamente na calculadora.
+        </p>
+      </div>
+
+      <!-- Abas de Navegação do Carrossel -->
+      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-8 revelar-bloco" id="abas-carrossel">
+        <button type="button" data-slide="0" class="aba-carrossel ativa px-3.5 sm:px-4 py-2.5 rounded-full text-xs font-semibold bg-marca-indigo text-white shadow-xs transition-all">
+          1. Cartela Papel 140g (48 cores)
+        </button>
+        <button type="button" data-slide="1" class="aba-carrossel px-3.5 sm:px-4 py-2.5 rounded-full text-xs font-semibold bg-marca-branco text-marca-texto border border-marca-areia hover:border-marca-dourado transition-all">
+          2. Cartela Fitas de Cetim (70 cores)
+        </button>
+        <button type="button" data-slide="2" class="aba-carrossel px-3.5 sm:px-4 py-2.5 rounded-full text-xs font-semibold bg-marca-branco text-marca-texto border border-marca-areia hover:border-marca-dourado transition-all">
+          3. Produção Artesanal
+        </button>
+        <button type="button" data-slide="3" class="aba-carrossel px-3.5 sm:px-4 py-2.5 rounded-full text-xs font-semibold bg-marca-branco text-marca-texto border border-marca-areia hover:border-marca-dourado transition-all">
+          4. Estante de Casamento
+        </button>
+        <button type="button" data-slide="4" class="aba-carrossel px-3.5 sm:px-4 py-2.5 rounded-full text-xs font-semibold bg-marca-branco text-marca-texto border border-marca-areia hover:border-marca-dourado transition-all">
+          5. Caixa de Transporte
+        </button>
+      </div>
+
+      <!-- Palco Principal do Carrossel -->
+      <div class="relative bg-marca-branco rounded-[2rem] border border-marca-areia shadow-md px-5 py-6 sm:p-8 revelar-bloco">
+        <!-- Botão Anterior -->
+        <button
+          id="btn-slide-anterior"
+          type="button"
+          aria-label="Slide anterior"
+          class="hidden sm:flex absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-marca-branco/95 hover:bg-marca-indigo text-marca-indigo hover:text-white border border-marca-areia shadow-md items-center justify-center transition-all"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+        </button>
+
+        <!-- Botão Próximo -->
+        <button
+          id="btn-slide-proximo"
+          type="button"
+          aria-label="Próximo slide"
+          class="hidden sm:flex absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-marca-branco/95 hover:bg-marca-indigo text-marca-indigo hover:text-white border border-marca-areia shadow-md items-center justify-center transition-all"
+        >
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+
+        <!-- SLIDE 0: CARTELA VISUAL DO PAPEL CREPOM IMPORTADO 140g (48 CORES) -->
+        <div class="slide-carrossel" data-indice="0">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-marca-creme">
+            <div>
+              <h3 class="font-serifa text-2xl sm:text-3xl text-marca-indigo font-semibold">
+                Papel Crepom Importado 140g — Cartela Oficial
+              </h3>
+              <p class="text-xs sm:text-sm text-marca-suave">
+                Apenas as 48 tonalidades exclusivas da gramatura 140g e seus respectivos códigos. <strong>Clique em uma amostra</strong> para selecioná-la na calculadora.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="abrirLightboxCartela('papel')"
+              class="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2 rounded-full bg-marca-creme hover:bg-marca-marfim border border-marca-areia text-xs font-semibold text-marca-indigo transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6" />
+              </svg>
+              <span>Ampliar Cartela</span>
+            </button>
+          </div>
+
+          <div id="grade-cartela-papel-140g" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2.5 max-h-[520px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- SLIDE 1: CARTELA VISUAL DAS 70 FITAS DE CETIM -->
+        <div class="slide-carrossel hidden" data-indice="1">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-marca-creme">
+            <div>
+              <h3 class="font-serifa text-2xl sm:text-3xl text-marca-indigo font-semibold">
+                Fitas de Cetim — Cartela com 70 Cores
+              </h3>
+              <p class="text-xs sm:text-sm text-marca-suave">
+                Disponíveis nas larguras de 10mm e 15mm. <strong>Clique em uma fita</strong> para selecioná-la automaticamente na calculadora.
+              </p>
+            </div>
+            <button
+              type="button"
+              onclick="abrirLightboxCartela('fita')"
+              class="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2 rounded-full bg-marca-creme hover:bg-marca-marfim border border-marca-areia text-xs font-semibold text-marca-indigo transition-colors"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6" />
+              </svg>
+              <span>Ampliar Cartela</span>
+            </button>
+          </div>
+
+          <div id="grade-cartela-fitas" class="grid grid-cols-2 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-10 gap-2.5 max-h-[520px] overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- SLIDE 2: PRODUÇÃO ARTESANAL -->
+        <div class="slide-carrossel hidden" data-indice="2">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+              <div
+                onclick="abrirLightboxFoto('Produção artesanal.jpeg', 'Fornada artesanal com recheio cremoso de doce de leite')"
+                class="cursor-zoom-in relative rounded-2xl overflow-hidden border border-marca-areia bg-marca-creme aspect-[16/10] group"
+              >
+                <img
+                  src="Produção artesanal.jpeg"
+                  alt="Bem-casados artesanais em produção no forno"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onerror="this.src='https://placehold.co/900x600/FAF7F2/261875?text=Producao+Artesanal';"
+                />
+                <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-marca-branco/90 text-[11px] font-semibold text-marca-indigo">
+                  Clique para ampliar
+                </span>
+              </div>
+            </div>
+            <div class="lg:col-span-5 space-y-4">
+              <span class="text-xs uppercase tracking-[0.22em] text-marca-dourado font-semibold">Confeitaria Fresca</span>
+              <h3 class="font-serifa text-3xl text-marca-texto">Massa Leve &amp; Doce de Leite Cremoso</h3>
+              <p class="text-sm text-marca-suave leading-relaxed font-light">
+                Assados em pequenas fornadas sempre próximo à data do evento para manter a maciez do pão-de-ló e a cremosidade do recheio sem gosto residual de ovo. Validade de 5 dias em temperatura ambiente e, após esse período, 7 dias em refrigeração.
+              </p>
+              <a href="#calculadora" class="inline-block px-6 py-3 rounded-full bg-marca-indigo text-white text-xs uppercase tracking-[0.18em] font-semibold">
+                Calcular Meu Evento
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 3: ESTANTE DE CASAMENTO -->
+        <div class="slide-carrossel hidden" data-indice="3">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+              <div
+                onclick="abrirLightboxFoto('Estante de casamento.jpg', 'Estante de casamento repleta de bem-casados em verde musgo')"
+                class="cursor-zoom-in relative rounded-2xl overflow-hidden border border-marca-areia bg-marca-creme aspect-[16/10] group"
+              >
+                <img
+                  src="Estante de casamento.jpg"
+                  alt="Estante de madeira com dezenas de bem-casados em verde musgo"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onerror="this.src='https://placehold.co/900x600/FAF7F2/261875?text=Estante+de+Casamento';"
+                />
+                <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-marca-branco/90 text-[11px] font-semibold text-marca-indigo">
+                  Clique para ampliar
+                </span>
+              </div>
+            </div>
+            <div class="lg:col-span-5 space-y-4">
+              <span class="text-xs uppercase tracking-[0.22em] text-marca-dourado font-semibold">Eventos &amp; Recepções</span>
+              <h3 class="font-serifa text-3xl text-marca-texto">Presença Marcante na Mesa de Saída</h3>
+              <p class="text-sm text-marca-suave leading-relaxed font-light">
+                O acabamento encorpado do papel crepom importado 140g e o brilho da fita de cetim transformam os bem-casados em parte da decoração da festa.
+              </p>
+              <a href="#calculadora" class="inline-block px-6 py-3 rounded-full bg-marca-indigo text-white text-xs uppercase tracking-[0.18em] font-semibold">
+                Simular Quantidade
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 4: CAIXA DE TRANSPORTE -->
+        <div class="slide-carrossel hidden" data-indice="4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-7">
+              <div
+                onclick="abrirLightboxFoto('Caixa transporte.jpeg', 'Caixa de transporte para 100 unidades com divisórias e guia de cuidados e conservação')"
+                class="cursor-zoom-in relative rounded-2xl overflow-hidden border border-marca-areia bg-marca-creme aspect-[16/10] group"
+              >
+                <img
+                  src="Caixa transporte.jpeg"
+                  alt="Caixa de transporte estruturada com colmeias para 100 unidades"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  onerror="this.src='https://placehold.co/900x600/FAF7F2/261875?text=Caixa+de+Transporte';"
+                />
+                <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-marca-branco/90 text-[11px] font-semibold text-marca-indigo">
+                  Clique para ampliar
+                </span>
+              </div>
+            </div>
+            <div class="lg:col-span-5 space-y-4">
+              <span class="text-xs uppercase tracking-[0.22em] text-marca-dourado font-semibold">Retirada no Ateliê</span>
+              <h3 class="font-serifa text-3xl text-marca-texto">Caixa de Transporte</h3>
+              <p class="text-sm text-marca-suave leading-relaxed font-light">
+                Todas as encomendas já são entregues acomodadas em caixas estruturadas com divisórias individuais para até 100 unidades, acompanhadas do cartão de agradecimento e guia de cuidados. <strong>Não realizamos envio:</strong> você pode retirar no ateliê ou solicitar Uber Entrega por sua conta.
+              </p>
+              <a href="#degustacao" class="inline-block px-6 py-3 rounded-full bg-marca-creme border border-marca-areia text-marca-indigo text-xs uppercase tracking-[0.18em] font-semibold">
+                Pedir Degustação
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 4. CALCULADORA DE ORÇAMENTO COM TABELA PROGRESSIVA E ABATIMENTO       -->
+  <!-- ===================================================================== -->
+  <section id="calculadora" class="py-12 sm:py-16 bg-marca-branco relative">
+    <div class="max-w-6xl mx-auto px-4 sm:px-8 lg:px-10">
+      <div class="text-center max-w-3xl mx-auto mb-14 revelar-bloco">
+        <span class="text-xs uppercase tracking-[0.26em] text-marca-dourado font-semibold block mb-3">
+          Simulador Personalizado
+        </span>
+        <h2 class="font-serifa text-3xl sm:text-5xl text-marca-texto mb-4">
+          Calculadora de Orçamento
+        </h2>
+        <p class="text-marca-suave text-sm sm:text-base font-light leading-relaxed">
+          Escolha o código do papel importado 140g e da fita de cetim, veja o desconto progressivo por quantidade e envie o orçamento pronto direto para o nosso WhatsApp.
+        </p>
+      </div>
+
+      <!-- Tabela Progressiva Resumida -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-10 revelar-bloco">
+        <div id="faixa-tabela-1" class="faixa-preco rounded-2xl p-5 border-2 border-marca-indigo bg-marca-creme transition-all">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs uppercase tracking-[0.16em] font-bold text-marca-indigo">50 a 175 unidades</span>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-marca-branco text-marca-texto font-medium">Tabela Base</span>
+          </div>
+          <p class="font-serifa text-2xl text-marca-texto font-semibold">
+            R$ 6,00 <span class="text-xs font-sans font-normal text-marca-suave">(fita 10mm)</span> &bull; R$ 6,10 <span class="text-xs font-sans font-normal text-marca-suave">(15mm)</span>
+          </p>
+        </div>
+
+        <div id="faixa-tabela-2" class="faixa-preco rounded-2xl p-5 border border-marca-areia bg-marca-branco transition-all">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs uppercase tracking-[0.16em] font-bold text-marca-indigo">200 a 325 unidades</span>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-marca-marfim text-marca-dourado font-semibold">Economia</span>
+          </div>
+          <p class="font-serifa text-2xl text-marca-texto font-semibold">
+            R$ 5,75 <span class="text-xs font-sans font-normal text-marca-suave">(fita 10mm)</span> &bull; R$ 5,85 <span class="text-xs font-sans font-normal text-marca-suave">(15mm)</span>
+          </p>
+        </div>
+
+        <div id="faixa-tabela-3" class="faixa-preco rounded-2xl p-5 border border-marca-areia bg-marca-branco transition-all">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-xs uppercase tracking-[0.16em] font-bold text-marca-indigo">350 a 500 unidades</span>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-marca-marfim text-marca-dourado font-semibold">Melhor Valor</span>
+          </div>
+          <p class="font-serifa text-2xl text-marca-texto font-semibold">
+            R$ 5,50 <span class="text-xs font-sans font-normal text-marca-suave">(fita 10mm)</span> &bull; R$ 5,60 <span class="text-xs font-sans font-normal text-marca-suave">(15mm)</span>
+          </p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start revelar-bloco">
+        <!-- Coluna Esquerda: Controles -->
+        <div class="lg:col-span-7 bg-marca-creme/75 rounded-3xl p-6 sm:p-9 border border-marca-areia space-y-8">
+          <!-- Nome e Data -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="calc-nome" class="block text-xs uppercase tracking-[0.16em] font-semibold text-marca-indigo mb-2">
+                Seu Nome / Casal
+              </label>
+              <input
+                id="calc-nome"
+                type="text"
+                placeholder="Ex.: Ana e Pedro"
+                class="w-full rounded-2xl bg-marca-branco border border-marca-areia focus:border-marca-indigo px-4 py-3.5 text-sm text-marca-texto placeholder-marca-suave/60 focus:outline-none transition-colors"
+              />
+            </div>
+
+            <div>
+              <label for="calc-data" class="block text-xs uppercase tracking-[0.16em] font-semibold text-marca-indigo mb-2">
+                Data do Evento
+              </label>
+              <input
+                id="calc-data"
+                type="date"
+                class="w-full rounded-2xl bg-marca-branco border border-marca-areia focus:border-marca-indigo px-4 py-3.5 text-sm text-marca-texto focus:outline-none transition-colors"
+              />
+            </div>
+          </div>
+
+          <!-- Largura da Fita (10mm e 15mm) -->
+          <div>
+            <label class="block text-xs uppercase tracking-[0.16em] font-semibold text-marca-indigo mb-3">
+              1. Largura da Fita de Cetim
+            </label>
+            <div class="grid grid-cols-2 gap-4">
+              <button
+                type="button"
+                data-largura="10mm"
+                class="btn-largura-fita ativo flex flex-col items-center justify-center p-4 rounded-2xl border-2 border-marca-indigo bg-marca-branco shadow-xs transition-all"
+              >
+                <span class="w-24 h-[6px] rounded-full bg-marca-indigo mb-2.5 block"></span>
+                <span class="font-semibold text-sm text-marca-texto">Fita 10mm</span>
+                <span class="text-xs text-marca-suave mt-0.5">Laço fino e clássico</span>
+              </button>
+
+              <button
+                type="button"
+                data-largura="15mm"
+                class="btn-largura-fita flex flex-col items-center justify-center p-4 rounded-2xl border border-marca-areia bg-marca-branco hover:border-marca-dourado transition-all"
+              >
+                <span class="w-24 h-[12px] rounded-full bg-marca-indigo mb-2 block"></span>
+                <span class="font-semibold text-sm text-marca-texto">Fita 15mm (+R$ 0,10/un.)</span>
+                <span class="text-xs text-marca-suave mt-0.5">Laço encorpado</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Seletor das 48 Cores de Papel Importado 140g -->
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <span class="text-xs uppercase tracking-[0.16em] font-semibold text-marca-indigo">
+                2. Cor do Papel Crepom Importado 140g
+              </span>
+              <span id="badge-papel-selecionado" class="text-xs font-semibold text-marca-indigo bg-marca-branco border border-marca-areia px-3 py-1 rounded-full self-start sm:self-auto">
+                900 — Branco Puro
+              </span>
+            </div>
+
+            <div id="seletor-cores-papel" class="grid grid-cols-3 sm:grid-cols-6 gap-2 max-h-48 overflow-y-auto p-2 rounded-2xl bg-marca-branco border border-marca-areia"></div>
+          </div>
+
+          <!-- Seletor das 70 Cores de Fitas de Cetim -->
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+              <span class="text-xs uppercase tracking-[0.16em] font-semibold text-marca-indigo">
+                3. Cor da Fita de Cetim
+              </span>
+              <span id="badge-fita-selecionada" class="text-xs font-semibold text-marca-indigo bg-marca-branco border border-marca-areia px-3 py-1 rounded-full self-start sm:self-auto">
+                201 — Branco
+              </span>
+            </div>
+
+            <div id="seletor-cores-fita" class="grid grid-cols-3 sm:grid-cols-6 gap-2 max-h-48 overflow-y-auto p-2 rounded-2xl bg-marca-branco border border-marca-areia"></div>
+          </div>
+
+          <!-- Barra de Quantidade (50 a 500 de 25 em 25) -->
+          <div>
+            <div class="flex items-baseline justify-between mb-3">
+              <label for="slider-quantidade" class="text-xs uppercase tracking-[0.16em] font-semibold text-marca-indigo">
+                4. Quantidade
+              </label>
+              <div>
+                <span id="valor-quantidade-texto" class="font-serifa text-3xl sm:text-4xl font-semibold text-marca-indigo">150</span>
+                <span class="text-xs uppercase tracking-wider text-marca-suave ml-1">unidades</span>
+              </div>
+            </div>
+
+            <input
+              id="slider-quantidade"
+              type="range"
+              min="50"
+              max="500"
+              step="25"
+              value="150"
+              class="barra-qtd"
+            />
+
+            <div class="flex justify-between text-[11px] text-marca-suave mt-2 font-medium">
+              <span>50</span>
+              <span>125 (Abatimento)</span>
+              <span>250</span>
+              <span>375</span>
+              <span>500 un.</span>
+            </div>
+          </div>
+
+          <!-- Regra de Abatimento da Caixa de Degustação (R$ 42,00 a partir de 125 unidades) -->
+          <div class="rounded-2xl bg-marca-branco border border-marca-dourado/60 p-4 space-y-2">
+            <label class="flex items-start gap-3 cursor-pointer">
+              <input
+                id="check-abatimento-degustacao"
+                type="checkbox"
+                checked
+                class="mt-1 w-4 h-4 rounded accent-marca-indigo cursor-pointer"
+              />
+              <span class="text-xs sm:text-sm text-marca-texto leading-snug">
+                <strong>Já adquiri ou vou pedir a Caixa de Degustação</strong> (abater <strong>R$ 42,00</strong> integralmente em encomendas a partir de <strong>125 unidades</strong>).
+              </span>
+            </label>
+            <p id="status-regra-abatimento" class="text-xs font-medium text-emerald-700 pl-7">
+              Abatimento de R$ 42,00 aplicado! Seu pedido atingiu o mínimo de 125 unidades.
+            </p>
+          </div>
+        </div>
+
+        <!-- Coluna Direita: Prévia do Bem-Casado e Resumo -->
+        <div class="lg:col-span-5 bg-marca-creme rounded-3xl p-6 sm:p-8 border border-marca-areia shadow-md sticky top-28 space-y-6">
+          <div class="flex items-center justify-between border-b border-marca-areia pb-4">
+            <span class="text-xs uppercase tracking-[0.2em] text-marca-dourado font-semibold">Prévia do Bem-Casado</span>
+            <span id="tag-previa-fita" class="text-xs px-3 py-1 rounded-full bg-marca-branco text-marca-texto font-semibold border border-marca-areia">
+              Fita 10mm
+            </span>
+          </div>
+
+          <!-- Contêiner Duplo: Ilustração à Esquerda + Cálculo dos Valores à Direita -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
+            <!-- Lateral Esquerda: Ilustração Dinâmica em Perspectiva do Bem-Casado -->
+            <div class="sm:col-span-5 rounded-2xl bg-marca-branco p-3.5 flex flex-col items-center justify-center border border-marca-areia h-full">
+              <svg viewBox="0 0 360 310" class="w-full max-w-[215px] h-auto drop-shadow-xs" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Prévia ilustrada do bem-casado personalizado">
+                <defs>
+                  <!-- Textura de veios do papel crepom alinhados à perspectiva -->
+                  <pattern id="veios-crepom-perspectiva" width="28" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
+                    <path d="M0 3 Q7 1.5 14 3 T28 3" fill="none" stroke="#1E1A17" stroke-opacity="0.14" stroke-width="1.1" stroke-linecap="round" />
+                    <path d="M3 9 Q10 10.5 17 9 T31 9" fill="none" stroke="#1E1A17" stroke-opacity="0.11" stroke-width="1" stroke-linecap="round" />
+                  </pattern>
+                  <clipPath id="clip-corpo-bem-casado">
+                    <path d="M56 128 C78 104, 152 84, 212 84 C246 84, 286 112, 304 148 C318 176, 324 206, 316 226 C308 242, 240 264, 162 276 C128 281, 108 274, 88 250 C62 220, 34 196, 32 174 C30 156, 40 142, 56 128 Z" />
+                  </clipPath>
+                </defs>
+
+                <!-- Sombra suave na base -->
+                <ellipse cx="182" cy="272" rx="126" ry="15" fill="#28231E" opacity="0.10" />
+
+                <!-- Corpo principal do Bem-Casado (Cor do Papel Crepom 140g) -->
+                <g id="svg-grupo-papel">
+                  <path
+                    id="svg-corpo-papel"
+                    d="M56 128 C78 104, 152 84, 212 84 C246 84, 286 112, 304 148 C318 176, 324 206, 316 226 C308 242, 240 264, 162 276 C128 281, 108 274, 88 250 C62 220, 34 196, 32 174 C30 156, 40 142, 56 128 Z"
+                    fill="#FFFFFF"
+                    stroke="#28231E"
+                    stroke-width="2.4"
+                    stroke-linejoin="round"
+                  />
+
+                  <!-- Veios orgânicos do papel crepom dentro do contorno -->
+                  <g clip-path="url(#clip-corpo-bem-casado)">
+                    <rect x="20" y="75" width="315" height="215" fill="url(#veios-crepom-perspectiva)" />
+                    <path d="M32 174 C52 192, 82 222, 106 274 L84 266 L30 190 Z" fill="#000000" fill-opacity="0.05" />
+                    <path d="M214 265 C255 245, 290 218, 316 186 L322 228 L252 260 Z" fill="#000000" fill-opacity="0.06" />
+                  </g>
+
+                  <!-- Linhas de dobradura características do embrulho artesanal -->
+                  <path d="M56 128 C48 152, 54 182, 66 196 C82 214, 96 244, 106 274" fill="none" stroke="#28231E" stroke-width="2.1" stroke-linecap="round" />
+                  <path d="M66 196 C80 200, 96 203, 112 204" fill="none" stroke="#28231E" stroke-width="1.9" stroke-linecap="round" />
+                  <path d="M308 168 C296 196, 258 232, 212 266" fill="none" stroke="#28231E" stroke-width="2.1" stroke-linecap="round" />
+                </g>
+
+                <!-- Fita de Cetim 10mm (Padrão) -->
+                <g id="svg-fita-10mm" fill="#FFFFFF" stroke="#28231E" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M132 100 C158 104, 184 114, 198 134 C216 160, 224 206, 214 265 L227 261 C237 202, 229 156, 211 130 C197 110, 171 100, 145 96 Z" />
+                  <path d="M126 150 C156 136, 198 122, 248 112 L255 119 C205 130, 163 144, 133 158 Z" />
+                  <path d="M178 126 C140 94, 86 68, 72 90 C60 109, 96 135, 174 134 L176 128 C112 126, 82 108, 88 96 C96 82, 142 104, 176 130 Z" />
+                  <path d="M188 124 C214 82, 254 52, 272 68 C286 81, 260 116, 192 132 L190 126 C246 112, 266 86, 258 76 C248 65, 216 90, 190 128 Z" />
+                  <path d="M174 132 C136 144, 102 158, 72 175 L76 189 C106 171, 140 156, 178 142 Z" />
+                  <path d="M192 132 C232 136, 274 146, 314 162 L306 172 C268 157, 228 147, 190 142 Z" />
+                  <path d="M173 122 C179 118, 189 118, 193 123 C196 129, 195 139, 190 143 C184 146, 176 145, 173 140 C170 135, 170 126, 173 122 Z" />
+                </g>
+
+                <!-- Fita de Cetim 15mm (Mais larga e encorpada) -->
+                <g id="svg-fita-15mm" class="hidden" fill="#FFFFFF" stroke="#28231E" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
+                  <path d="M126 101 C154 106, 182 116, 196 136 C214 162, 222 208, 211 266 L231 260 C241 200, 233 153, 214 126 C199 106, 170 96, 142 92 Z" />
+                  <path d="M122 147 C154 132, 198 118, 250 108 L260 119 C208 130, 164 145, 132 160 Z" />
+                  <path d="M178 124 C138 88, 78 60, 64 86 C51 110, 92 140, 174 137 L176 128 C110 128, 78 108, 84 93 C93 76, 142 100, 176 129 Z" />
+                  <path d="M188 122 C216 76, 260 44, 280 63 C296 79, 266 120, 192 135 L190 126 C248 112, 270 83, 261 72 C249 59, 216 86, 190 127 Z" />
+                  <path d="M173 130 C134 142, 98 157, 68 175 L74 195 C106 176, 142 160, 179 145 Z" />
+                  <path d="M192 130 C234 134, 278 145, 320 162 L308 177 C268 161, 226 150, 189 144 Z" />
+                  <path d="M170 119 C178 114, 191 114, 196 121 C200 128, 198 141, 192 146 C185 150, 174 149, 170 142 C166 135, 166 124, 170 119 Z" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- Lateral Direita: Resumo Numérico e Cálculo dos Valores -->
+            <div class="sm:col-span-7 space-y-2 text-xs sm:text-sm">
+              <div class="flex justify-between items-start gap-2 py-1.5 border-b border-marca-areia/70">
+                <span class="text-marca-suave shrink-0">Papel 140g:</span>
+                <span id="resumo-papel-texto" class="font-semibold text-marca-texto text-right">900 — Branco Puro</span>
+              </div>
+              <div class="flex justify-between items-start gap-2 py-1.5 border-b border-marca-areia/70">
+                <span class="text-marca-suave shrink-0">Fita Cetim:</span>
+                <span id="resumo-fita-texto" class="font-semibold text-marca-texto text-right">201 — Branco (10mm)</span>
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-marca-areia/70">
+                <span class="text-marca-suave">Unitário:</span>
+                <span id="resumo-unitario-texto" class="font-semibold text-marca-texto">R$ 6,00 / un.</span>
+              </div>
+              <div class="flex justify-between items-center py-1.5 border-b border-marca-areia/70">
+                <span class="text-marca-suave">Subtotal (<span id="resumo-qtd-num">150</span> un.):</span>
+                <span id="resumo-subtotal-texto" class="font-medium text-marca-texto">R$ 900,00</span>
+              </div>
+              <div id="linha-desconto-degustacao" class="flex justify-between items-center py-1.5 border-b border-marca-areia/70 text-emerald-700 font-semibold">
+                <span>Abatimento:</span>
+                <span>- R$ 42,00</span>
+              </div>
+              <div class="flex justify-between items-baseline pt-2">
+                <span class="text-xs uppercase tracking-[0.16em] font-bold text-marca-texto">Total Estimado</span>
+                <span id="resumo-total-final" class="font-serifa text-2xl sm:text-3xl font-bold text-marca-indigo">R$ 858,00</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Link Dinâmico Direto para WhatsApp -->
+          <a
+            id="link-whatsapp-orcamento"
+            href="https://api.whatsapp.com/send?phone=5511971218571"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="w-full py-4 px-6 rounded-full bg-marca-indigo hover:bg-marca-indigoEscuro text-white text-xs uppercase tracking-[0.18em] font-semibold transition-all shadow-lg flex items-center justify-center gap-3 text-center"
+          >
+            <span>Solicitar Orçamento no WhatsApp</span>
+            <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 5. CAIXA DE DEGUSTAÇÃO (6 UNIDADES POR R$ 42,00 COM REGRA DE ABATE)   -->
+  <!-- ===================================================================== -->
+  <section id="degustacao" class="py-12 sm:py-16 bg-marca-creme border-t border-marca-areia/70">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 revelar-bloco">
+      <div class="rounded-[2.25rem] bg-marca-branco border border-marca-areia p-6 sm:p-12 shadow-sm grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-6">
+          <div id="container-foto-degustacao" class="relative rounded-3xl overflow-hidden bg-marca-creme border border-marca-areia shadow-md">
+            <img
+              src="Degustação 6 unidades.jpg"
+              alt="Caixa de Degustação Amo Bem Casado com 6 unidades artesanais"
+              class="w-full h-auto block"
+              onerror="mostrarPreviaCaixaDegustacao(this)"
+            />
+          </div>
+        </div>
+
+        <div class="lg:col-span-6 space-y-5">
+          <span class="text-xs uppercase tracking-[0.26em] text-marca-dourado font-semibold block">
+            Prove Antes de Fechar o Seu Evento
+          </span>
+
+          <h2 class="font-serifa text-3xl sm:text-5xl text-marca-texto leading-tight">
+            Caixa de Degustação
+          </h2>
+
+          <p class="text-marca-suave text-base leading-relaxed font-light">
+            Retire no ateliê (ou solicite via Uber Entrega) uma caixa elegante com <strong>6 bem-casados artesanais</strong> montados em cores variadas de papel crepom importado 140g e fitas de cetim para experimentar o sabor, a maciez da massa e o acabamento dos laços.
+          </p>
+
+          <div class="rounded-2xl bg-marca-creme border border-marca-dourado/60 p-4 text-xs sm:text-sm text-marca-texto">
+            <strong class="text-marca-indigo">Regra de Abatimento:</strong> Ao fechar a encomenda do seu evento a partir de <strong>125 unidades</strong>, os <strong>R$ 42,00</strong> da Caixa de Degustação são <strong>100% abatidos</strong> no valor total do pedido.
+          </div>
+
+          <div class="flex flex-wrap items-baseline gap-4 pt-1">
+            <span class="font-serifa text-4xl sm:text-5xl font-bold text-marca-indigo">R$ 42,00</span>
+            <span class="text-xs uppercase tracking-[0.16em] text-marca-suave">Caixa com 6 unidades &bull; Abatível no pedido</span>
+          </div>
+
+          <div class="pt-3 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
+            <div class="sm:col-span-4 min-w-0">
+              <label for="degustacao-nome" class="block text-[11px] uppercase tracking-[0.14em] font-semibold text-marca-indigo mb-1.5">
+                Seu Nome
+              </label>
+              <input
+                id="degustacao-nome"
+                type="text"
+                placeholder="Ex.: Ana Paula"
+                class="w-full min-w-0 rounded-full bg-marca-creme/70 border border-marca-areia focus:border-marca-indigo px-4 py-3 text-sm text-marca-texto placeholder-marca-suave/60 focus:outline-none transition-colors"
+              />
+            </div>
+
+            <div class="sm:col-span-4 min-w-0">
+              <label for="degustacao-data" class="block text-[11px] uppercase tracking-[0.14em] font-semibold text-marca-indigo mb-1.5">
+                Data do Evento
+              </label>
+              <input
+                id="degustacao-data"
+                type="date"
+                class="w-full min-w-0 rounded-full bg-marca-creme/70 border border-marca-areia focus:border-marca-indigo px-4 py-3 text-sm text-marca-texto focus:outline-none transition-colors"
+              />
+            </div>
+
+            <div class="sm:col-span-4">
+              <a
+                id="link-whatsapp-degustacao"
+                href="https://api.whatsapp.com/send?phone=5511971218571&text=Ol%C3%A1%2C%20Amo%20Bem%20Casado!%20Gostaria%20de%20pedir%20a%20Caixa%20de%20Degusta%C3%A7%C3%A3o%20(6%20unidades%20por%20R%24%2042%2C00)."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="inline-flex items-center justify-center gap-2 w-full px-5 py-3.5 rounded-full bg-marca-indigo hover:bg-marca-indigoEscuro text-white text-xs uppercase tracking-[0.14em] font-semibold transition-all shadow-lg text-center"
+              >
+                <span>Pedir Caixa de Degustação</span>
+                <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 6. DEPOIMENTOS DE NOIVAS E CLIENTES                                   -->
+  <!-- ===================================================================== -->
+  <section id="depoimentos" class="py-12 sm:py-16 bg-marca-branco border-t border-marca-areia/70">
+    <div class="max-w-6xl mx-auto px-6 sm:px-10 revelar-bloco">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs uppercase tracking-[0.26em] text-marca-dourado font-semibold block mb-2">
+          Histórias que Adoçamos
+        </span>
+        <h2 class="font-serifa text-3xl sm:text-5xl text-marca-texto">
+          O que dizem os noivos e clientes
+        </h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <!-- Depoimento 1 -->
+        <article class="rounded-3xl bg-marca-creme border border-marca-areia p-6 sm:p-8 flex flex-col justify-between space-y-5 shadow-xs">
+          <div class="space-y-3">
+            <div class="flex items-center gap-1 text-marca-dourado" aria-label="5 estrelas">
+              <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+            </div>
+            <p class="text-sm sm:text-base text-marca-texto leading-relaxed italic font-light">
+              “Massa extremamente leve, molhadinha na medida certa e sem nenhum gosto de ovo! Todos os convidados elogiaram no dia seguinte e o tom do papel crepom 140g ficou idêntico à nossa decoração.”
+            </p>
+          </div>
+          <div class="pt-3 border-t border-marca-areia/70">
+            <span class="font-serifa text-xl font-semibold text-marca-indigo block">Camila &amp; Rafael</span>
+            <span class="text-xs text-marca-suave">Casamento em Mogi das Cruzes &bull; 250 unidades</span>
+          </div>
+        </article>
+
+        <!-- Depoimento 2 -->
+        <article class="rounded-3xl bg-marca-creme border border-marca-areia p-6 sm:p-8 flex flex-col justify-between space-y-5 shadow-xs">
+          <div class="space-y-3">
+            <div class="flex items-center gap-1 text-marca-dourado" aria-label="5 estrelas">
+              <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+            </div>
+            <p class="text-sm sm:text-base text-marca-texto leading-relaxed italic font-light">
+              “Pedimos primeiro a caixa de degustação e nos apaixonamos pelo doce de leite cremoso. Fechamos 300 unidades, o valor da degustação foi abatido certinho e vieram super bem acomodados nas caixas.”
+            </p>
+          </div>
+          <div class="pt-3 border-t border-marca-areia/70">
+            <span class="font-serifa text-xl font-semibold text-marca-indigo block">Juliana &amp; Lucas</span>
+            <span class="text-xs text-marca-suave">Casamento no Campo &bull; 300 unidades</span>
+          </div>
+        </article>
+
+        <!-- Depoimento 3 -->
+        <article class="rounded-3xl bg-marca-creme border border-marca-areia p-6 sm:p-8 flex flex-col justify-between space-y-5 shadow-xs">
+          <div class="space-y-3">
+            <div class="flex items-center gap-1 text-marca-dourado" aria-label="5 estrelas">
+              <span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span><span>&#9733;</span>
+            </div>
+            <p class="text-sm sm:text-base text-marca-texto leading-relaxed italic font-light">
+              “Capricho impecável em cada laço de cetim! Encomendei para o batizado da minha filha e pareciam pequenas joias na mesa de saída. Com certeza voltaremos a encomendar nos próximos eventos da família.”
+            </p>
+          </div>
+          <div class="pt-3 border-t border-marca-areia/70">
+            <span class="font-serifa text-xl font-semibold text-marca-indigo block">Mariana Almeida</span>
+            <span class="text-xs text-marca-suave">Batizado &amp; Celebração em Família &bull; 150 unidades</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 7. PERGUNTAS FREQUENTES (FAQ)                                         -->
+  <!-- ===================================================================== -->
+  <section id="perguntas-frequentes" class="py-12 sm:py-16 bg-marca-creme border-t border-marca-areia/70">
+    <div class="max-w-4xl mx-auto px-6 sm:px-10 revelar-bloco">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs uppercase tracking-[0.26em] text-marca-dourado font-semibold block mb-2">
+          Dúvidas Comuns
+        </span>
+        <h2 class="font-serifa text-3xl sm:text-5xl text-marca-texto">
+          Perguntas Frequentes
+        </h2>
+      </div>
+
+      <div class="space-y-3" id="lista-faq">
+        <!-- Pergunta 1 -->
+        <div class="item-faq aberto rounded-2xl bg-marca-branco border border-marca-areia overflow-hidden transition-colors">
+          <button
+            type="button"
+            class="btn-faq w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-serifa text-xl sm:text-2xl text-marca-texto font-semibold"
+          >
+            <span>Qual é a validade e como devo conservar os bem-casados?</span>
+            <span class="icone-faq text-marca-indigo text-xl font-sans transition-transform duration-300 rotate-45">+</span>
+          </button>
+          <div class="acordeao-conteudo">
+            <div class="acordeao-interno">
+              <p class="px-6 pb-5 text-sm sm:text-base text-marca-suave leading-relaxed font-light border-t border-marca-creme pt-3">
+                Por serem produzidos artesanalmente e sem conservantes artificiais, possuem validade de <strong>5 dias em temperatura ambiente</strong> (em local fresco, arejado e longe do sol) e, após esse período, <strong>7 dias para consumo em refrigeração</strong>.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pergunta 2 -->
+        <div class="item-faq rounded-2xl bg-marca-branco border border-marca-areia overflow-hidden transition-colors">
+          <button
+            type="button"
+            class="btn-faq w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-serifa text-xl sm:text-2xl text-marca-texto font-semibold"
+          >
+            <span>Como funciona o acabamento e quais materiais são usados?</span>
+            <span class="icone-faq text-marca-indigo text-xl font-sans transition-transform duration-300">+</span>
+          </button>
+          <div class="acordeao-conteudo">
+            <div class="acordeao-interno">
+              <p class="px-6 pb-5 text-sm sm:text-base text-marca-suave leading-relaxed font-light border-t border-marca-creme pt-3">
+                Cada bem-casado é embalado individualmente em celofane protetor para preservar o frescor, envolto em <strong>papel crepom importado 140g</strong> (48 cores disponíveis) e finalizado com <strong>fita de cetim</strong> de 10mm ou 15mm (70 cores) e o selo da Amo Bem Casado.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pergunta 3 -->
+        <div class="item-faq rounded-2xl bg-marca-branco border border-marca-areia overflow-hidden transition-colors">
+          <button
+            type="button"
+            class="btn-faq w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-serifa text-xl sm:text-2xl text-marca-texto font-semibold"
+          >
+            <span>Como funciona o abatimento da Caixa de Degustação?</span>
+            <span class="icone-faq text-marca-indigo text-xl font-sans transition-transform duration-300">+</span>
+          </button>
+          <div class="acordeao-conteudo">
+            <div class="acordeao-interno">
+              <p class="px-6 pb-5 text-sm sm:text-base text-marca-suave leading-relaxed font-light border-t border-marca-creme pt-3">
+                Você pode pedir a <strong>Caixa de Degustação com 6 unidades por R$ 42,00</strong> para provar a massa e o recheio antes de fechar. Ao confirmar a encomenda do seu evento a partir de <strong>125 unidades</strong>, os R$ 42,00 são abatidos integralmente do valor total.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pergunta 4 -->
+        <div class="item-faq rounded-2xl bg-marca-branco border border-marca-areia overflow-hidden transition-colors">
+          <button
+            type="button"
+            class="btn-faq w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-serifa text-xl sm:text-2xl text-marca-texto font-semibold"
+          >
+            <span>Qual é o pedido mínimo e com quanto tempo devo reservar a data?</span>
+            <span class="icone-faq text-marca-indigo text-xl font-sans transition-transform duration-300">+</span>
+          </button>
+          <div class="acordeao-conteudo">
+            <div class="acordeao-interno">
+              <p class="px-6 pb-5 text-sm sm:text-base text-marca-suave leading-relaxed font-light border-t border-marca-creme pt-3">
+                O pedido mínimo é de <strong>50 unidades</strong>, com descontos progressivos a partir de 200 e 350 unidades. Recomendamos reservar sua data com antecedência pelo WhatsApp para garantirmos a disponibilidade na agenda e a compra das cores exatas de papel e fita escolhidas.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Pergunta 5 -->
+        <div class="item-faq rounded-2xl bg-marca-branco border border-marca-areia overflow-hidden transition-colors">
+          <button
+            type="button"
+            class="btn-faq w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-serifa text-xl sm:text-2xl text-marca-texto font-semibold"
+          >
+            <span>Como funciona a retirada dos bem-casados? Vocês fazem entrega?</span>
+            <span class="icone-faq text-marca-indigo text-xl font-sans transition-transform duration-300">+</span>
+          </button>
+          <div class="acordeao-conteudo">
+            <div class="acordeao-interno">
+              <p class="px-6 pb-5 text-sm sm:text-base text-marca-suave leading-relaxed font-light border-t border-marca-creme pt-3">
+                <strong>Não realizamos envio.</strong> Todas as encomendas são entregues acomodadas em <strong>caixas de transporte estruturadas com divisórias individuais</strong> (colmeias para até 100 unidades por caixa), evitando qualquer amassado nos laços. Você pode <strong>retirar pessoalmente</strong> no nosso ateliê em Mogi das Cruzes - SP ou solicitar a coleta via <strong>Uber Entrega</strong> (ou aplicativo de sua preferência) por sua conta.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- 8. RODAPÉ ENXUTO COM ENDEREÇO E MAPA NA LATERAL                       -->
+  <!-- ===================================================================== -->
+  <footer class="bg-marca-branco border-t border-marca-areia">
+    <div class="max-w-6xl mx-auto px-4 sm:px-10 py-6 grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
+      <!-- Lateral Esquerda: Marca, Endereço e Contatos -->
+      <div class="space-y-3">
+        <div class="flex items-center gap-3.5">
+          <div class="w-16 h-16 rounded-full bg-marca-indigo overflow-hidden shrink-0 shadow-xs">
+            <img
+              src="Logo Vazado.png"
+              alt="Logo Amo Bem Casado"
+              class="w-full h-full object-cover scale-[1.03]"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+            />
+            <svg viewBox="0 0 260 260" class="w-full h-full hidden" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="130" cy="130" r="128" fill="#261875" />
+              <text x="130" y="145" text-anchor="middle" fill="#FFFFFF" font-family="sans-serif" font-weight="900" font-size="42">ABC</text>
+            </svg>
+          </div>
+          <div>
+            <span class="font-serifa text-xl sm:text-2xl font-bold text-marca-indigo block leading-none">Amo Bem Casado</span>
+            <span class="text-[11px] text-marca-suave">Confeitaria Artesanal</span>
+          </div>
+        </div>
+
+        <p class="text-xs sm:text-sm text-marca-texto leading-snug">
+          <strong class="text-marca-indigo">Endereço para retirada:</strong>
+          Rua Robert Lee Warren, 21 - Cezar de Souza, Mogi das Cruzes - SP, 08820-250
+        </p>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <a
+            href="https://www.instagram.com/amobemcasado"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-marca-creme hover:bg-marca-marfim border border-marca-areia text-xs font-semibold text-marca-indigo transition-colors"
+          >
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37z"></path>
+              <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+            </svg>
+            <span>@amobemcasado</span>
+          </a>
+
+          <a
+            href="https://api.whatsapp.com/send?phone=5511971218571"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-marca-indigo hover:bg-marca-indigoEscuro text-xs font-semibold text-white transition-colors"
+          >
+            <span>WhatsApp (11) 97121-8571</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Lateral Direita: Google Maps -->
+      <div>
+        <div class="rounded-2xl overflow-hidden border border-marca-areia shadow-xs h-44 sm:h-48 bg-marca-creme">
+          <iframe
+            title="Localização Amo Bem Casado - Rua Robert Lee Warren, 21, Cezar de Souza, Mogi das Cruzes - SP"
+            src="https://maps.google.com/maps?q=Rua%20Robert%20Lee%20Warren%2C%2021%20-%20Cezar%20de%20Souza%2C%20Mogi%20das%20Cruzes%20-%20SP%2C%2008820-250&t=&z=16&ie=UTF8&iwloc=&output=embed"
+            class="w-full h-full border-0"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barra Final da Página (Depois do Maps) -->
+    <div class="border-t border-marca-areia/70 py-3.5 px-6 text-center bg-marca-creme/50">
+      <p class="text-xs text-marca-suave">
+        &copy; 2026 Amo Bem Casado &bull; Todos os direitos reservados.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Modal Lightbox para Cartelas e Fotos Ampliadas -->
+  <div id="modal-lightbox" class="hidden fixed inset-0 z-50 bg-black/70 backdrop-blur-xs p-4 sm:p-8 flex items-center justify-center">
+    <div class="bg-marca-branco rounded-3xl border border-marca-areia max-w-5xl w-full max-h-[90vh] flex flex-col overflow-hidden shadow-2xl">
+      <div class="px-6 py-4 border-b border-marca-areia flex items-center justify-between gap-4">
+        <h3 id="titulo-lightbox" class="font-serifa text-xl sm:text-2xl text-marca-indigo font-semibold">
+          Cartela Oficial
+        </h3>
+        <button
+          id="btn-fechar-lightbox"
+          type="button"
+          class="w-9 h-9 rounded-full bg-marca-creme hover:bg-marca-marfim text-marca-texto flex items-center justify-center font-bold transition-colors"
+          aria-label="Fechar janela"
+        >
+          &times;
+        </button>
+      </div>
+      <div id="conteudo-lightbox" class="p-6 overflow-y-auto"></div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- SCRIPT PRINCIPAL DA PÁGINA                                            -->
+  <!-- ===================================================================== -->
+  <script>
+    // Constantes globais do ateliê
+    const WHATSAPP_ATELIE = '5511971218571';
+    const VALOR_CAIXA_DEGUSTACAO = 42.00;
+    const MINIMO_UNIDADES_ABATIMENTO = 125;
+
+    // Fallback visual caso o arquivo local "Degustação 6 unidades.jpg" ainda não esteja na pasta
+    window.mostrarPreviaCaixaDegustacao = function (imgEl) {
+      if (!imgEl || !imgEl.parentElement) return;
+      const container = imgEl.parentElement;
+      container.innerHTML = `
+        <div class="p-6 sm:p-8 bg-gradient-to-br from-[#FAF7F2] via-[#F6F1E7] to-[#EFE7D8] flex flex-col sm:flex-row items-center gap-6">
+          <div class="flex flex-col items-center text-center sm:w-5/12 shrink-0">
+            <div class="w-24 h-24 rounded-full bg-marca-indigo shadow-md mb-3 overflow-hidden">
+              <svg viewBox="0 0 260 260" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="130" cy="130" r="128" fill="#261875" />
+                <g fill="#FFFFFF" font-family="'Arial Rounded MT Bold', 'Plus Jakarta Sans', sans-serif" font-weight="900">
+                  <rect x="52" y="34" width="42" height="60" rx="20" />
+                  <circle cx="73" cy="56" r="9" fill="#261875" />
+                  <rect x="65" y="74" width="16" height="22" rx="7" fill="#261875" />
+                  <rect x="98" y="37" width="56" height="48" rx="8" />
+                  <rect x="114" y="53" width="8" height="34" rx="4" fill="#261875" />
+                  <rect x="130" y="53" width="8" height="34" rx="4" fill="#261875" />
+                  <rect x="122" y="35" width="8" height="14" rx="4" fill="#261875" />
+                  <rect x="158" y="37" width="54" height="76" rx="26" />
+                  <rect x="177" y="58" width="16" height="34" rx="8" fill="#261875" />
+                  <rect x="26" y="99" width="70" height="70" rx="14" />
+                  <rect x="47" y="114" width="24" height="13" rx="6" fill="#261875" />
+                  <rect x="47" y="140" width="26" height="14" rx="7" fill="#261875" />
+                  <rect x="86" y="128" width="14" height="11" rx="4" fill="#261875" />
+                  <rect x="101" y="94" width="55" height="62" rx="10" />
+                  <rect x="122" y="110" width="36" height="10" rx="5" fill="#261875" />
+                  <rect x="122" y="131" width="36" height="10" rx="5" fill="#261875" />
+                  <rect x="160" y="117" width="50" height="44" rx="8" />
+                  <rect x="174" y="132" width="7" height="31" rx="3.5" fill="#261875" />
+                  <rect x="188" y="132" width="7" height="31" rx="3.5" fill="#261875" />
+                  <rect x="181" y="115" width="7" height="13" rx="3.5" fill="#261875" />
+                  <rect x="43" y="175" width="35" height="36" rx="14" />
+                  <rect x="57" y="187" width="24" height="12" rx="5" fill="#261875" />
+                  <rect x="81" y="175" width="34" height="36" rx="14" />
+                  <circle cx="98" cy="187" r="5.5" fill="#261875" />
+                  <rect x="93" y="199" width="10" height="14" rx="4" fill="#261875" />
+                  <rect x="118" y="175" width="33" height="36" rx="11" />
+                  <rect x="131" y="184" width="22" height="5" rx="2.5" fill="#261875" />
+                  <rect x="116" y="196" width="22" height="5" rx="2.5" fill="#261875" />
+                  <rect x="155" y="167" width="44" height="54" rx="20" />
+                  <circle cx="177" cy="186" r="7" fill="#261875" />
+                  <rect x="171" y="203" width="12" height="20" rx="5" fill="#261875" />
+                  <rect x="103" y="216" width="22" height="29" rx="7" />
+                  <rect x="110" y="223" width="8" height="15" rx="4" fill="#261875" />
+                  <rect x="129" y="216" width="22" height="29" rx="11" />
+                  <rect x="136" y="223" width="8" height="15" rx="4" fill="#261875" />
+                </g>
+              </svg>
+            </div>
+            <span class="font-serifa text-lg font-bold text-marca-indigo tracking-wide leading-tight">BEM-CASADOS ARTESANAIS</span>
+            <span class="w-16 h-px bg-marca-dourado my-2"></span>
+            <span class="font-serifa italic text-base text-marca-texto">Personalize a cor de seu evento</span>
+            <span class="text-[11px] text-marca-suave mt-2">Mogi das Cruzes - SP</span>
+          </div>
+
+          <div class="sm:w-7/12 w-full bg-white rounded-2xl p-3.5 shadow-lg border border-marca-areia">
+            <div class="grid grid-cols-3 gap-2 bg-[#F3EFE8] p-2.5 rounded-xl">
+              <div class="aspect-square rounded-xl textura-crepom relative flex items-center justify-center shadow-xs" style="background-color:#7A9159;">
+                <span class="absolute inset-x-0 h-2.5 bg-[#5E743D]"></span>
+                <span class="absolute inset-y-0 w-2.5 bg-[#5E743D]"></span>
+                <span class="w-4 h-4 rounded-full bg-[#5E743D] border border-white/40 z-10"></span>
+              </div>
+              <div class="aspect-square rounded-xl textura-crepom relative flex items-center justify-center shadow-xs" style="background-color:#A81C6E;">
+                <span class="absolute inset-x-0 h-2.5 bg-[#7D1150]"></span>
+                <span class="absolute inset-y-0 w-2.5 bg-[#7D1150]"></span>
+                <span class="w-4 h-4 rounded-full bg-[#7D1150] border border-white/40 z-10"></span>
+              </div>
+              <div class="aspect-square rounded-xl textura-crepom relative flex items-center justify-center shadow-xs" style="background-color:#4E7C36;">
+                <span class="absolute inset-x-0 h-2.5 bg-[#7C9856]"></span>
+                <span class="absolute inset-y-0 w-2.5 bg-[#7C9856]"></span>
+                <span class="w-4 h-4 rounded-full bg-[#7C9856] border border-white/40 z-10"></span>
+              </div>
+              <div class="aspect-square rounded-xl textura-crepom relative flex items-center justify-center shadow-xs" style="background-color:#F6EEF2;">
+                <span class="absolute inset-x-0 h-2.5 bg-[#75144B]"></span>
+                <span class="absolute inset-y-0 w-2.5 bg-[#75144B]"></span>
+                <span class="w-4 h-4 rounded-full bg-[#75144B] border border-white/40 z-10"></span>
+              </div>
+              <div class="aspect-square rounded-xl textura-crepom relative flex items-center justify-center shadow-xs" style="background-color:#4A7B33;">
+                <span class="absolute inset-x-0 h-2.5 bg-[#75144B]"></span>
+                <span class="absolute inset-y-0 w-2.5 bg-[#75144B]"></span>
+                <span class="w-4 h-4 rounded-full bg-[#75144B] border border-white/40 z-10"></span>
+              </div>
+              <div class="aspect-square rounded-xl textura-crepom relative flex items-center justify-center shadow-xs" style="background-color:#B8247E;">
+                <span class="absolute inset-x-0 h-2.5 bg-[#7C9856]"></span>
+                <span class="absolute inset-y-0 w-2.5 bg-[#7C9856]"></span>
+                <span class="w-4 h-4 rounded-full bg-[#7C9856] border border-white/40 z-10"></span>
+              </div>
+            </div>
+            <p class="text-[10px] text-center text-marca-suave mt-2">
+              Ao publicar no Netlify com o arquivo <strong>Degustação 6 unidades.jpg</strong> na mesma pasta, sua foto real aparecerá aqui automaticamente.
+            </p>
+          </div>
+        </div>
+      `;
+    };
+
+    // 48 CORES OFICIAIS DO PAPEL CREPOM IMPORTADO 140g
+    const CORES_PAPEL_140G = [
+      { codigo: '900', nome: 'Branco Puro', hex: '#FFFFFF' },
+      { codigo: '977', nome: 'Marfim Pérola', hex: '#FBF3EC' },
+      { codigo: '986', nome: 'Creme Suave', hex: '#F5E7CE' },
+      { codigo: '975', nome: 'Amarelo Baunilha', hex: '#F9E7AB' },
+      { codigo: '976', nome: 'Amarelo Canário', hex: '#F5E067' },
+      { codigo: '973', nome: 'Amarelo Ouro', hex: '#F6BB3D' },
+      { codigo: '974', nome: 'Laranja Mandarim', hex: '#EE7327' },
+      { codigo: '984', nome: 'Vermelho Tomate', hex: '#EE2D25' },
+      { codigo: '985', nome: 'Vermelho Escarlate', hex: '#DF2121' },
+      { codigo: '978', nome: 'Pêssego Rosado', hex: '#F5BDA2' },
+      { codigo: '979', nome: 'Salmão Coral', hex: '#F48A77' },
+      { codigo: '982', nome: 'Coral Intenso', hex: '#EE5F55' },
+      { codigo: '981', nome: 'Terracota Suave', hex: '#D8635B' },
+      { codigo: '980', nome: 'Caramelo Dourado', hex: '#BC773B' },
+      { codigo: '967', nome: 'Marrom Canela', hex: '#883B1E' },
+      { codigo: '987', nome: 'Areia Dourada', hex: '#CBB195' },
+      { codigo: '966', nome: 'Verde Musgo', hex: '#5D7048' },
+      { codigo: '964', nome: 'Verde Folha Limão', hex: '#71C636' },
+      { codigo: '961', nome: 'Verde Pistache', hex: '#A4CE53' },
+      { codigo: '991', nome: 'Verde Bandeira Escuro', hex: '#285A1D' },
+      { codigo: '965', nome: 'Verde Oliva Médio', hex: '#446D35' },
+      { codigo: '962', nome: 'Verde Sálvia', hex: '#6E8354' },
+      { codigo: '904', nome: 'Cinza Malva', hex: '#9A888E' },
+      { codigo: '959', nome: 'Azul Gelo Suave', hex: '#C6DCF0' },
+      { codigo: '963', nome: 'Verde Esmeralda', hex: '#1EA53C' },
+      { codigo: '968', nome: 'Marrom Café Escuro', hex: '#5D2311' },
+      { codigo: '983', nome: 'Vermelho Marsala', hex: '#A50725' },
+      { codigo: '972', nome: 'Magenta Profundo', hex: '#C4047C' },
+      { codigo: '970', nome: 'Pink Vibrante', hex: '#F413BA' },
+      { codigo: '971', nome: 'Rosa Pink Intenso', hex: '#EC1B9C' },
+      { codigo: '951', nome: 'Rosa Orquídea', hex: '#F422AA' },
+      { codigo: '901', nome: 'Rosa Chiclete', hex: '#EE6796' },
+      { codigo: '969', nome: 'Rosa Pétala Claro', hex: '#F9E7EE' },
+      { codigo: '948', nome: 'Rosa Bebê Suave', hex: '#F5D5E2' },
+      { codigo: '993', nome: 'Roxo Uva Púrpura', hex: '#88118E' },
+      { codigo: '990', nome: 'Lilás Orquídea', hex: '#CE2AD6' },
+      { codigo: '992', nome: 'Lilás Lavanda Claro', hex: '#E9C6EB' },
+      { codigo: '949', nome: 'Rosa Algodão-Doce', hex: '#F7A4D4' },
+      { codigo: '954', nome: 'Rosa Médio Luminoso', hex: '#F975D1' },
+      { codigo: '950', nome: 'Rosa Pink Suave', hex: '#FA50BA' },
+      { codigo: '947', nome: 'Rosa Melancia', hex: '#EE285B' },
+      { codigo: '960', nome: 'Verde Petróleo Escuro', hex: '#184245' },
+      { codigo: '957', nome: 'Azul Royal Cobalto', hex: '#0C65B5' },
+      { codigo: '956', nome: 'Azul Celeste Piscina', hex: '#63B5DB' },
+      { codigo: '906', nome: 'Cinza Chumbo', hex: '#7A8185' },
+      { codigo: '905', nome: 'Cinza Ardósia', hex: '#686A69' },
+      { codigo: '955', nome: 'Azul Marinho Profundo', hex: '#04127A' },
+      { codigo: '902', nome: 'Preto', hex: '#141B19' }
+    ];
+
+    // 70 CORES OFICIAIS DAS FITAS DE CETIM
+    const CORES_FITA_CETIM = [
+      { codigo: '219', nome: 'Preto', hex: '#161616' },
+      { codigo: '1222', nome: 'Cinza', hex: '#9DA1A4' },
+      { codigo: '2028', nome: 'Cinza Claro', hex: '#D6DCE0' },
+      { codigo: '084', nome: 'Prata', hex: '#DCE1E5' },
+      { codigo: '201', nome: 'Branco', hex: '#FFFFFF' },
+      { codigo: '311', nome: 'Champagne', hex: '#EDE6DA' },
+      { codigo: '2083', nome: 'Areia', hex: '#EFE3D3' },
+      { codigo: '236', nome: 'Bege', hex: '#E2CEBC' },
+      { codigo: '2053', nome: 'Aveia', hex: '#C6B598' },
+      { codigo: '971', nome: 'Chocolate', hex: '#866658' },
+      { codigo: '391', nome: 'Marrom', hex: '#734E34' },
+      { codigo: '1370', nome: 'Marrom Cacau', hex: '#543828' },
+      { codigo: '340', nome: 'Marrom Café', hex: '#2E190E' },
+      { codigo: '1383', nome: 'Terra', hex: '#883937' },
+      { codigo: '2000', nome: 'Caramelo', hex: '#B44B1E' },
+      { codigo: '1353', nome: 'Dourado', hex: '#A98326' },
+      { codigo: '228', nome: 'Ouro', hex: '#C6A962' },
+      { codigo: '2052', nome: 'Amarelo Claro', hex: '#F3EE82' },
+      { codigo: '242', nome: 'Amarelo Canário', hex: '#EFE056' },
+      { codigo: '763', nome: 'Amarelo Gema', hex: '#EBD314' },
+      { codigo: '038', nome: 'Amarelo Ouro', hex: '#F2A318' },
+      { codigo: '2037', nome: 'Damasco', hex: '#DF9B65' },
+      { codigo: '066', nome: 'Laranja', hex: '#EE7D12' },
+      { codigo: '1235', nome: 'Laranja Abóbora', hex: '#D84B1C' },
+      { codigo: '278', nome: 'Laranja Cítrico', hex: '#E94A1E' },
+      { codigo: '1354', nome: 'Vermelho Tomate', hex: '#CC281D' },
+      { codigo: '2084', nome: 'Vermelho Cereja', hex: '#D81E2B' },
+      { codigo: '209', nome: 'Vermelho', hex: '#B1171A' },
+      { codigo: '389', nome: 'Vinho', hex: '#891D22' },
+      { codigo: '1377', nome: 'Bordo', hex: '#771722' },
+      { codigo: '1355', nome: 'Marsala', hex: '#581529' },
+      { codigo: '344', nome: 'Rosé', hex: '#AA6C86' },
+      { codigo: '1143', nome: 'Rosa Velho', hex: '#C89B96' },
+      { codigo: '392', nome: 'Salmão', hex: '#E69B89' },
+      { codigo: '2055', nome: 'Rosa Amaranto', hex: '#B92C68' },
+      { codigo: '303', nome: 'Pink', hex: '#D41975' },
+      { codigo: '279', nome: 'Rosa Cítrico', hex: '#E3187A' },
+      { codigo: '2056', nome: 'Rosa Hibisco', hex: '#EB649C' },
+      { codigo: '009', nome: 'Rosa Pétala', hex: '#E88A91' },
+      { codigo: '240', nome: 'Rosa Escuro', hex: '#DC85AC' },
+      { codigo: '310', nome: 'Rosa Bebê', hex: '#E7A6C0' },
+      { codigo: '206', nome: 'Rosa Claro', hex: '#F3DCE6' },
+      { codigo: '1110', nome: 'Seda', hex: '#F4E3E0' },
+      { codigo: '2101', nome: 'Rosa Magnólia', hex: '#E3B4D1' },
+      { codigo: '245', nome: 'Lilás', hex: '#B399C5' },
+      { codigo: '2058', nome: 'Orquídea', hex: '#C99EC9' },
+      { codigo: '356', nome: 'Lilás Lavanda', hex: '#9461A5' },
+      { codigo: '675', nome: 'Violeta', hex: '#4B1B49' },
+      { codigo: '1199', nome: 'Azul Bic', hex: '#34367E' },
+      { codigo: '215', nome: 'Azul Marinho', hex: '#1E274E' },
+      { codigo: '276', nome: 'Azul Pavão', hex: '#174880' },
+      { codigo: '214', nome: 'Azul Royal', hex: '#234C8E' },
+      { codigo: '2105', nome: 'Azul Oceano', hex: '#0D78BE' },
+      { codigo: '1390', nome: 'Azul Médio', hex: '#288ECA' },
+      { codigo: '213', nome: 'Azul Turquesa', hex: '#127CA4' },
+      { codigo: '2085', nome: 'Azul Céu', hex: '#5D92C7' },
+      { codigo: '246', nome: 'Azul Celeste', hex: '#A4B9D4' },
+      { codigo: '212', nome: 'Azul Bebê', hex: '#9FC1D8' },
+      { codigo: '247', nome: 'Azul Tiffany', hex: '#88C8CE' },
+      { codigo: '1102', nome: 'Jade', hex: '#137D78' },
+      { codigo: '217', nome: 'Verde Bandeira', hex: '#1B6B33' },
+      { codigo: '1287', nome: 'Verde Petróleo', hex: '#16463D' },
+      { codigo: '2059', nome: 'Verde Oliva', hex: '#5B6155' },
+      { codigo: '249', nome: 'Verde Militar', hex: '#69773D' },
+      { codigo: '2048', nome: 'Pistache Claro', hex: '#B1CE88' },
+      { codigo: '232', nome: 'Verde Menta', hex: '#6DA778' },
+      { codigo: '2015', nome: 'Verde Suave', hex: '#BBD6BE' },
+      { codigo: '280', nome: 'Verde Cítrico', hex: '#A5C71E' },
+      { codigo: '2036', nome: 'Verde Lima', hex: '#7AC122' },
+      { codigo: '677', nome: 'Verde Folha', hex: '#719A1A' }
+    ];
+
+    // Estado central do simulador
+    const estadoPedido = {
+      larguraFita: '10mm',
+      papel: CORES_PAPEL_140G.find(c => c.codigo === '900'),
+      fita: CORES_FITA_CETIM.find(c => c.codigo === '201'),
+      quantidade: 150,
+      abaterDegustacao: true
+    };
+
+    function formatarMoeda(valor) {
+      return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    function formatarDataBR(dataIso) {
+      if (!dataIso) return 'A definir';
+      const partes = dataIso.split('-');
+      return partes.length === 3 ? `${partes[2]}/${partes[1]}/${partes[0]}` : dataIso;
+    }
+
+    function obterPrecoUnitario(quantidade, largura) {
+      let precoBase10mm = 6.00;
+      if (quantidade >= 350) {
+        precoBase10mm = 5.50;
+      } else if (quantidade >= 200) {
+        precoBase10mm = 5.75;
+      }
+      return largura === '15mm' ? +(precoBase10mm + 0.10).toFixed(2) : precoBase10mm;
+    }
+
+    function renderizarCartelaPapelCarrossel(containerDestino, fecharModalAoClicar = false) {
+      try {
+        containerDestino.innerHTML = '';
+        CORES_PAPEL_140G.forEach(item => {
+          const selecionado = estadoPedido.papel.codigo === item.codigo;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `group text-left p-2 rounded-xl border transition-all bg-marca-branco hover:border-marca-indigo ${
+            selecionado ? 'border-2 border-marca-indigo ring-2 ring-marca-indigo/20' : 'border-marca-areia'
+          }`;
+          btn.innerHTML = `
+            <div class="w-full h-11 rounded-lg textura-crepom border border-black/15 mb-1.5 shadow-inner" style="background-color: ${item.hex};"></div>
+            <div class="flex items-center justify-between gap-1">
+              <span class="text-xs font-bold text-marca-indigo">${item.codigo}</span>
+              <span class="text-[10px] text-marca-suave">140g</span>
+            </div>
+            <span class="block text-[11px] text-marca-texto truncate mt-0.5" title="${item.nome}">${item.nome}</span>
+          `;
+          btn.addEventListener('click', () => {
+            selecionarPapel(item);
+            if (fecharModalAoClicar) {
+              fecharLightbox();
+              document.getElementById('calculadora').scrollIntoView({ behavior: 'smooth' });
+            }
+          });
+          containerDestino.appendChild(btn);
+        });
+      } catch (erro) {
+        console.error('Erro ao renderizar cartela de papel:', erro);
+      }
+    }
+
+    function renderizarCartelaFitasCarrossel(containerDestino, fecharModalAoClicar = false) {
+      try {
+        containerDestino.innerHTML = '';
+        CORES_FITA_CETIM.forEach(item => {
+          const selecionado = estadoPedido.fita.codigo === item.codigo;
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `group text-center p-2 rounded-xl border transition-all bg-marca-branco hover:border-marca-indigo flex flex-col items-center ${
+            selecionado ? 'border-2 border-marca-indigo ring-2 ring-marca-indigo/20' : 'border-marca-areia'
+          }`;
+          btn.innerHTML = `
+            <div class="w-8 h-12 rounded-md textura-cetim border border-black/15 mb-1.5 shadow-xs" style="background-color: ${item.hex};"></div>
+            <span class="text-[11px] font-bold text-marca-indigo leading-tight">${item.codigo}</span>
+            <span class="block w-full text-[10px] text-marca-suave truncate mt-0.5" title="${item.nome}">${item.nome}</span>
+          `;
+          btn.addEventListener('click', () => {
+            selecionarFita(item);
+            if (fecharModalAoClicar) {
+              fecharLightbox();
+              document.getElementById('calculadora').scrollIntoView({ behavior: 'smooth' });
+            }
+          });
+          containerDestino.appendChild(btn);
+        });
+      } catch (erro) {
+        console.error('Erro ao renderizar cartela de fitas:', erro);
+      }
+    }
+
+    function renderizarSeletorPapelCalculadora() {
+      const container = document.getElementById('seletor-cores-papel');
+      container.innerHTML = '';
+
+      CORES_PAPEL_140G.forEach(item => {
+        const ativo = estadoPedido.papel.codigo === item.codigo;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `p-1.5 rounded-xl border text-left transition-all ${
+          ativo ? 'border-2 border-marca-indigo bg-marca-creme' : 'border-marca-areia/70 hover:border-marca-dourado bg-white'
+        }`;
+        btn.innerHTML = `
+          <div class="w-full h-6 rounded-md textura-crepom border border-black/10 mb-1" style="background-color: ${item.hex};"></div>
+          <span class="block text-[11px] font-bold text-marca-texto leading-none">${item.codigo}</span>
+          <span class="block text-[10px] text-marca-suave truncate mt-0.5">${item.nome}</span>
+        `;
+        btn.addEventListener('click', () => selecionarPapel(item));
+        container.appendChild(btn);
+      });
+    }
+
+    function renderizarSeletorFitaCalculadora() {
+      const container = document.getElementById('seletor-cores-fita');
+      container.innerHTML = '';
+
+      CORES_FITA_CETIM.forEach(item => {
+        const ativo = estadoPedido.fita.codigo === item.codigo;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `p-1.5 rounded-xl border text-left transition-all ${
+          ativo ? 'border-2 border-marca-indigo bg-marca-creme' : 'border-marca-areia/70 hover:border-marca-dourado bg-white'
+        }`;
+        btn.innerHTML = `
+          <div class="w-full h-6 rounded-md textura-cetim border border-black/15 mb-1" style="background-color: ${item.hex};"></div>
+          <span class="block text-[11px] font-bold text-marca-texto leading-none">${item.codigo}</span>
+          <span class="block text-[10px] text-marca-suave truncate mt-0.5">${item.nome}</span>
+        `;
+        btn.addEventListener('click', () => selecionarFita(item));
+        container.appendChild(btn);
+      });
+    }
+
+    function selecionarPapel(item) {
+      estadoPedido.papel = item;
+      renderizarCartelaPapelCarrossel(document.getElementById('grade-cartela-papel-140g'));
+      renderizarSeletorPapelCalculadora();
+      atualizarCalculadoraEWhatsApp();
+    }
+
+    function selecionarFita(item) {
+      estadoPedido.fita = item;
+      renderizarCartelaFitasCarrossel(document.getElementById('grade-cartela-fitas'));
+      renderizarSeletorFitaCalculadora();
+      atualizarCalculadoraEWhatsApp();
+    }
+
+    function atualizarCalculadoraEWhatsApp() {
+      const qtd = estadoPedido.quantidade;
+      const largura = estadoPedido.larguraFita;
+      const precoUnitario = obterPrecoUnitario(qtd, largura);
+      const subtotal = qtd * precoUnitario;
+
+      const elegivelAbatimento = qtd >= MINIMO_UNIDADES_ABATIMENTO;
+      const descontoAplicado = estadoPedido.abaterDegustacao && elegivelAbatimento ? VALOR_CAIXA_DEGUSTACAO : 0;
+      const totalFinal = Math.max(0, subtotal - descontoAplicado);
+
+      document.querySelectorAll('.faixa-preco').forEach(el => {
+        el.classList.remove('border-2', 'border-marca-indigo', 'bg-marca-creme');
+        el.classList.add('border', 'border-marca-areia', 'bg-marca-branco');
+      });
+      const idFaixaAtiva = qtd >= 350 ? 'faixa-tabela-3' : qtd >= 200 ? 'faixa-tabela-2' : 'faixa-tabela-1';
+      const elFaixa = document.getElementById(idFaixaAtiva);
+      elFaixa.classList.remove('border', 'border-marca-areia', 'bg-marca-branco');
+      elFaixa.classList.add('border-2', 'border-marca-indigo', 'bg-marca-creme');
+
+      const statusAbatimento = document.getElementById('status-regra-abatimento');
+      const linhaDesconto = document.getElementById('linha-desconto-degustacao');
+      if (!estadoPedido.abaterDegustacao) {
+        statusAbatimento.className = 'text-xs text-marca-suave pl-7';
+        statusAbatimento.textContent = 'Marque a opção acima caso tenha pedido ou vá pedir a Caixa de Degustação.';
+        linhaDesconto.classList.add('hidden');
+      } else if (elegivelAbatimento) {
+        statusAbatimento.className = 'text-xs font-semibold text-emerald-700 pl-7';
+        statusAbatimento.textContent = 'Abatimento integral de R$ 42,00 aplicado! Seu pedido atingiu o mínimo de 125 unidades.';
+        linhaDesconto.classList.remove('hidden');
+      } else {
+        const faltam = MINIMO_UNIDADES_ABATIMENTO - qtd;
+        statusAbatimento.className = 'text-xs font-medium text-amber-700 pl-7';
+        statusAbatimento.textContent = `Faltam ${faltam} unidades para atingir 125 un. e liberar o abatimento de R$ 42,00.`;
+        linhaDesconto.classList.add('hidden');
+      }
+
+      document.getElementById('valor-quantidade-texto').textContent = qtd;
+      document.getElementById('badge-papel-selecionado').textContent = `${estadoPedido.papel.codigo} — ${estadoPedido.papel.nome}`;
+      document.getElementById('badge-fita-selecionada').textContent = `${estadoPedido.fita.codigo} — ${estadoPedido.fita.nome}`;
+      document.getElementById('tag-previa-fita').textContent = `Fita ${largura}`;
+
+      document.getElementById('resumo-papel-texto').textContent = `${estadoPedido.papel.codigo} — ${estadoPedido.papel.nome}`;
+      document.getElementById('resumo-fita-texto').textContent = `${estadoPedido.fita.codigo} — ${estadoPedido.fita.nome} (${largura})`;
+      document.getElementById('resumo-unitario-texto').textContent = `${formatarMoeda(precoUnitario)} / un.`;
+      document.getElementById('resumo-qtd-num').textContent = qtd;
+      document.getElementById('resumo-subtotal-texto').textContent = formatarMoeda(subtotal);
+      document.getElementById('resumo-total-final').textContent = formatarMoeda(totalFinal);
+
+      // Atualizar SVG do Bem-Casado em perspectiva
+      const corpoPapel = document.getElementById('svg-corpo-papel');
+      corpoPapel.setAttribute('fill', estadoPedido.papel.hex);
+
+      const fita10 = document.getElementById('svg-fita-10mm');
+      const fita15 = document.getElementById('svg-fita-15mm');
+      fita10.setAttribute('fill', estadoPedido.fita.hex);
+      fita15.setAttribute('fill', estadoPedido.fita.hex);
+
+      if (largura === '15mm') {
+        fita10.classList.add('hidden');
+        fita15.classList.remove('hidden');
+      } else {
+        fita15.classList.add('hidden');
+        fita10.classList.remove('hidden');
+      }
+
+      // Atualizar link dinâmico do WhatsApp
+      const nomeCliente = document.getElementById('calc-nome').value.trim() || 'Não informado';
+      const dataEvento = formatarDataBR(document.getElementById('calc-data').value);
+
+      const linhasMensagem = [
+        'Olá, *Amo Bem Casado*! Gostaria de solicitar este orçamento:',
+        '',
+        `• *Nome:* ${nomeCliente}`,
+        `• *Data do Evento:* ${dataEvento}`,
+        `• *Quantidade:* ${qtd} unidades`,
+        `• *Papel Crepom Importado 140g:* Cód. ${estadoPedido.papel.codigo} (${estadoPedido.papel.nome})`,
+        `• *Fita de Cetim:* Cód. ${estadoPedido.fita.codigo} (${estadoPedido.fita.nome}) — Largura ${largura}`,
+        `• *Valor Unitário:* ${formatarMoeda(precoUnitario)}`,
+        descontoAplicado > 0 ? `• *Abatimento Caixa Degustação:* - ${formatarMoeda(descontoAplicado)}` : null,
+        `• *Total Estimado:* ${formatarMoeda(totalFinal)}`,
+        '',
+        'Podemos confirmar a disponibilidade para essa data?'
+      ].filter(Boolean);
+
+      const urlWhatsApp = `https://api.whatsapp.com/send?phone=${WHATSAPP_ATELIE}&text=${encodeURIComponent(linhasMensagem.join('\n'))}`;
+      document.getElementById('link-whatsapp-orcamento').setAttribute('href', urlWhatsApp);
+    }
+
+    function atualizarWhatsAppDegustacao() {
+      const nome = document.getElementById('degustacao-nome').value.trim() || 'Não informado';
+      const dataEvento = formatarDataBR(document.getElementById('degustacao-data').value);
+
+      const linhas = [
+        'Olá, *Amo Bem Casado*! Gostaria de pedir a *Caixa de Degustação* (6 unidades por R$ 42,00):',
+        '',
+        `• *Nome:* ${nome}`,
+        `• *Data do Evento:* ${dataEvento}`,
+        '',
+        'Como podemos combinar a retirada no ateliê ou coleta via Uber Entrega?'
+      ];
+
+      const url = `https://api.whatsapp.com/send?phone=${WHATSAPP_ATELIE}&text=${encodeURIComponent(linhas.join('\n'))}`;
+      document.getElementById('link-whatsapp-degustacao').setAttribute('href', url);
+    }
+
+    // Controle do Carrossel Visual (5 Slides)
+    let slideAtual = 0;
+    const totalSlides = 5;
+
+    function irParaSlide(indice) {
+      slideAtual = (indice + totalSlides) % totalSlides;
+
+      document.querySelectorAll('.slide-carrossel').forEach(slide => {
+        slide.classList.toggle('hidden', parseInt(slide.dataset.indice, 10) !== slideAtual);
+      });
+
+      document.querySelectorAll('.aba-carrossel').forEach(aba => {
+        const ativa = parseInt(aba.dataset.slide, 10) === slideAtual;
+        aba.classList.toggle('bg-marca-indigo', ativa);
+        aba.classList.toggle('text-white', ativa);
+        aba.classList.toggle('bg-marca-branco', !ativa);
+        aba.classList.toggle('text-marca-texto', !ativa);
+        aba.classList.toggle('border', !ativa);
+        aba.classList.toggle('border-marca-areia', !ativa);
+      });
+    }
+
+    // Lightbox para ampliação das cartelas e fotos
+    function abrirLightboxCartela(tipo) {
+      const modal = document.getElementById('modal-lightbox');
+      const titulo = document.getElementById('titulo-lightbox');
+      const conteudo = document.getElementById('conteudo-lightbox');
+
+      if (tipo === 'papel') {
+        titulo.textContent = 'Cartela Oficial — Papel Crepom Importado 140g (48 Cores)';
+        const grade = document.createElement('div');
+        grade.className = 'grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3';
+        conteudo.innerHTML = '<p class="text-xs text-marca-suave mb-4">Clique em qualquer amostra para selecionar o código direto na calculadora.</p>';
+        conteudo.appendChild(grade);
+        renderizarCartelaPapelCarrossel(grade, true);
+      } else {
+        titulo.textContent = 'Cartela Oficial — Fitas de Cetim (70 Cores)';
+        const grade = document.createElement('div');
+        grade.className = 'grid grid-cols-2 sm:grid-cols-5 md:grid-cols-7 gap-3';
+        conteudo.innerHTML = '<p class="text-xs text-marca-suave mb-4">Clique em qualquer fita para selecionar o código direto na calculadora.</p>';
+        conteudo.appendChild(grade);
+        renderizarCartelaFitasCarrossel(grade, true);
+      }
+
+      modal.classList.remove('hidden');
+    }
+
+    function abrirLightboxFoto(src, legenda) {
+      const modal = document.getElementById('modal-lightbox');
+      document.getElementById('titulo-lightbox').textContent = 'Galeria Amo Bem Casado';
+      document.getElementById('conteudo-lightbox').innerHTML = `
+        <div class="space-y-4">
+          <img src="${src}" alt="${legenda}" class="w-full max-h-[68vh] object-contain rounded-2xl bg-marca-creme mx-auto" />
+          <p class="text-sm text-center text-marca-suave">${legenda}</p>
+        </div>
+      `;
+      modal.classList.remove('hidden');
+    }
+
+    function fecharLightbox() {
+      document.getElementById('modal-lightbox').classList.add('hidden');
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      // Inicializar Cartelas e Seletores
+      renderizarCartelaPapelCarrossel(document.getElementById('grade-cartela-papel-140g'));
+      renderizarCartelaFitasCarrossel(document.getElementById('grade-cartela-fitas'));
+      renderizarSeletorPapelCalculadora();
+      renderizarSeletorFitaCalculadora();
+
+      // Eventos do Carrossel
+      document.getElementById('btn-slide-anterior').addEventListener('click', () => irParaSlide(slideAtual - 1));
+      document.getElementById('btn-slide-proximo').addEventListener('click', () => irParaSlide(slideAtual + 1));
+      document.querySelectorAll('.aba-carrossel').forEach(btn => {
+        btn.addEventListener('click', () => irParaSlide(parseInt(btn.dataset.slide, 10)));
+      });
+
+      // Eventos do Lightbox
+      document.getElementById('btn-fechar-lightbox').addEventListener('click', fecharLightbox);
+      document.getElementById('modal-lightbox').addEventListener('click', (e) => {
+        if (e.target.id === 'modal-lightbox') fecharLightbox();
+      });
+
+      // Largura da Fita
+      document.querySelectorAll('.btn-largura-fita').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.btn-largura-fita').forEach(b => {
+            b.classList.remove('ativo', 'border-2', 'border-marca-indigo', 'shadow-xs');
+            b.classList.add('border', 'border-marca-areia');
+          });
+          btn.classList.add('ativo', 'border-2', 'border-marca-indigo', 'shadow-xs');
+          btn.classList.remove('border', 'border-marca-areia');
+          estadoPedido.larguraFita = btn.dataset.largura;
+          atualizarCalculadoraEWhatsApp();
+        });
+      });
+
+      // Quantidade e Abatimento
+      document.getElementById('slider-quantidade').addEventListener('input', (e) => {
+        estadoPedido.quantidade = parseInt(e.target.value, 10);
+        atualizarCalculadoraEWhatsApp();
+      });
+
+      document.getElementById('check-abatimento-degustacao').addEventListener('change', (e) => {
+        estadoPedido.abaterDegustacao = e.target.checked;
+        atualizarCalculadoraEWhatsApp();
+      });
+
+      // Nome e Data
+      document.getElementById('calc-nome').addEventListener('input', atualizarCalculadoraEWhatsApp);
+      document.getElementById('calc-data').addEventListener('change', atualizarCalculadoraEWhatsApp);
+      document.getElementById('degustacao-nome').addEventListener('input', atualizarWhatsAppDegustacao);
+      document.getElementById('degustacao-data').addEventListener('change', atualizarWhatsAppDegustacao);
+
+      // Acordeão de Perguntas Frequentes
+      document.querySelectorAll('.btn-faq').forEach(botao => {
+        botao.addEventListener('click', () => {
+          const itemAtual = botao.closest('.item-faq');
+          const estavaAberto = itemAtual.classList.contains('aberto');
+
+          document.querySelectorAll('.item-faq').forEach(item => {
+            item.classList.remove('aberto');
+            const icone = item.querySelector('.icone-faq');
+            if (icone) icone.classList.remove('rotate-45');
+          });
+
+          if (!estavaAberto) {
+            itemAtual.classList.add('aberto');
+            const iconeAtual = itemAtual.querySelector('.icone-faq');
+            if (iconeAtual) iconeAtual.classList.add('rotate-45');
+          }
+        });
+      });
+
+      // Animação ao rolar
+      const observador = new IntersectionObserver((entradas) => {
+        entradas.forEach(entrada => {
+          if (entrada.isIntersecting) {
+            entrada.target.classList.add('visivel');
+            observador.unobserve(entrada.target);
+          }
+        });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.revelar-bloco').forEach(el => observador.observe(el));
+
+      atualizarCalculadoraEWhatsApp();
+      atualizarWhatsAppDegustacao();
+    });
+  </script>
+</body>
+</html>
