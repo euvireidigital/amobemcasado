@@ -1173,22 +1173,17 @@
 
     // =====================================================================
     // LISTA LIVRE DE IMAGENS DO CARROSSEL (10 slots pré-programados)
-    // Basta subir os arquivos na mesma pasta do index.html no GitHub.
-    // Qualquer slot cujo arquivo não existir ou falhar será removido
+    // Basta subir arquivos numerados de 1 a 10 na raiz do GitHub com
+    // qualquer extensão comum (.jpg, .jpeg, .png, .webp).
+    // Qualquer número que não existir em nenhuma extensão será removido
     // automaticamente, sem card vazio, sem placeholder e sem quebrar a navegação.
     // =====================================================================
-    const GALERIA_ATELIE_IMAGENS = [
-      { src: '1.jpeg', legenda: '' },
-      { src: '2.jpg', legenda: '' },
-      { src: '3.jpeg', legenda: '' },
-      { src: '4.jpg', legenda: '' },
-      { src: '5.jpg', legenda: '' },
-      { src: '6.jpg', legenda: '' },
-      { src: '7.jpg', legenda: '' },
-      { src: '8.jpg', legenda: '' },
-      { src: '9.jpg', legenda: '' },
-      { src: '10.jpg', legenda: '' }
-    ];
+    const EXTENSOES_GALERIA = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP'];
+    const GALERIA_ATELIE_IMAGENS = Array.from({ length: 10 }, (_, idx) => ({
+      base: String(idx + 1),
+      src: `${idx + 1}.jpg`,
+      legenda: ''
+    }));
 
     // 48 CORES OFICIAIS DO PAPEL CREPOM IMPORTADO 140g
     const CORES_PAPEL_140G = [
@@ -1580,7 +1575,13 @@
       }
 
       GALERIA_ATELIE_IMAGENS.forEach((foto) => {
-        if (!foto || !foto.src) return;
+        if (!foto || (!foto.base && !foto.src)) return;
+
+        // Monta a lista de tentativas para aceitar qualquer extensão de imagem
+        const candidatos = foto.base
+          ? EXTENSOES_GALERIA.map((ext) => `${foto.base}.${ext}`)
+          : [foto.src];
+        let tentativaAtual = 0;
 
         const legendaTexto = (foto.legenda || '').trim();
         const card = document.createElement('div');
@@ -1590,11 +1591,11 @@
         imgWrap.className = 'aspect-[4/3] w-full overflow-hidden bg-marca-creme';
 
         const img = document.createElement('img');
-        img.src = foto.src;
         img.alt = legendaTexto || 'Foto da galeria Amo Bem Casado';
         img.className = 'w-full h-full object-cover';
+        img.src = candidatos[tentativaAtual];
 
-        // Remove apenas este card se o arquivo não existir ou falhar ao carregar
+        // Remove apenas este card caso nenhuma extensão exista ou falhe ao carregar
         const removerCardInvalido = () => {
           if (card.isConnected) {
             card.remove();
@@ -1602,9 +1603,18 @@
           }
         };
 
-        img.addEventListener('error', removerCardInvalido);
+        const tentarProximaExtensao = () => {
+          tentativaAtual += 1;
+          if (tentativaAtual < candidatos.length) {
+            img.src = candidatos[tentativaAtual];
+          } else {
+            removerCardInvalido();
+          }
+        };
+
+        img.addEventListener('error', tentarProximaExtensao);
         img.addEventListener('load', () => {
-          if (img.naturalWidth === 0) removerCardInvalido();
+          if (img.naturalWidth === 0) tentarProximaExtensao();
         });
 
         imgWrap.appendChild(img);
@@ -1623,7 +1633,7 @@
           if (idxAtual !== indiceGaleria) {
             irParaGaleria(idxAtual);
           } else {
-            abrirLightboxFoto(foto.src, legendaTexto || 'Galeria Amo Bem Casado');
+            abrirLightboxFoto(img.currentSrc || img.src, legendaTexto || 'Galeria Amo Bem Casado');
           }
         });
 
@@ -1631,7 +1641,7 @@
 
         // Verifica imediatamente imagens quebradas já em cache
         if (img.complete && img.naturalWidth === 0) {
-          removerCardInvalido();
+          tentarProximaExtensao();
         }
       });
 
