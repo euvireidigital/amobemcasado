@@ -13,6 +13,102 @@
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
+    // Fallback visual caso o arquivo local "Degustação 6 unidades.jpg" ainda não esteja na pasta
+    window.mostrarPreviaCaixaDegustacao = function (imgEl) {
+      if (!imgEl || !imgEl.parentElement) return;
+      const container = imgEl.parentElement;
+      container.innerHTML = `
+        <div class="p-6 sm:p-8 bg-gradient-to-br from-[#FAF7F2] via-[#F6F1E7] to-[#EFE7D8] flex flex-col sm:flex-row items-center gap-6">
+          <div class="flex flex-col items-center text-center sm:w-5/12 shrink-0">
+            <div class="w-24 h-24 rounded-full bg-marca-indigo shadow-md mb-3 overflow-hidden">
+              <svg viewBox="0 0 260 260" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <circle cx="130" cy="130" r="128" fill="#261875" />
+                <g fill="#FFFFFF" font-family="'Arial Rounded MT Bold', 'Plus Jakarta Sans', sans-serif" font-weight="900">
+                  <rect x="52" y="34" width="42" height="60" rx="20" />
+                  <circle cx="73" cy="56" r="9" fill="#261875" />
+                  <rect x="65" y="74" width="16" height="22" rx="7" fill="#261875" />
+                  <rect x="98" y="37" width="56" height="48" rx="8" />
+                  <rect x="114" y="53" width="8" height="34" rx="4" fill="#261875" />
+                  <rect x="130" y="53" width="8" height="34" rx="4" fill="#261875" />
+                  <rect x="122" y="35" width="8" height="14" rx="4" fill="#261875" />
+                  <rect x="158" y="37" width="54" height="76" rx="26" />
+                  <rect x="177" y="58" width="16" height="34" rx="8" fill="#261875" />
+                  <rect x="26" y="99" width="70" height="70" rx="14" />
+                  <rect x="47" y="114" width="24" height="13" rx="6" fill="#261875" />
+                  <rect x="47" y="140" width="26" height="14" rx="7" fill="#261875" />
+                  <rect x="86" y="128" width="14" height="11" rx="4" fill="#261875" />
+                  <rect x="101" y="94" width="55" height="62" rx="10" />
+                  <rect x="122" y="110" width="36" height="10" rx="5" fill="#261875" />
+                  <rect x="122" y="131" width="36" height="10" rx="5" fill="#261875" />
+                  <rect x="160" y="117" width="50" height="44" rx="8" />
+                  <rect x="174" y="132" width="7" height="31" rx="3.5" fill="#261875" />
+                  <rect x="188" y="132" width="7" height="31" rx="3.5" fill="#261875" />
+                  <rect x="181" y="115" width="7" height="13" rx="3.5" fill="#261875" />
+                  <rect x="43" y="175" width="35" height="36" rx="14" />
+                  <rect x="57" y="187" width="24" height="12" rx="5" fill="#261875" />
+                  <rect x="81" y="175" width="34" height="36" rx="14" />
+                  <circle cx="98" cy="187" r="5.5" fill="#261875" />
+                  <rect x="93" y="199" width="10" height="14" rx="4" fill="#261875" />
+                  <rect x="118" y="175" width="33" height="36" rx="11" />
+                  <rect x="131" y="184" width="22" height="5" rx="2.5" fill="#261875" />
+                  <rect x="116" y="196" width="22" height="5" rx="2.5" fill="#261875" />
+                  <rect x="155" y="167" width="44" height="54" rx="20" />
+                  <circle cx="177" cy="186" r="7" fill="#261875" />
+                  <rect x="171" y="203" width="12" height="20" rx="5" fill="#261875" />
+                  <rect x="103" y="216" width="22" height="29" rx="7" />
+                  <rect x="110" y="223" width="8" height="15" rx="4" fill="#261875" />
+                  <rect x="129" y="216" width="22" height="29" rx="11" />
+                  <rect x="136" y="223" width="8" height="15" rx="4" fill="#261875" />
+                </g>
+              </svg>
+            </div>
+            <span class="font-serifa text-lg font-bold text-marca-indigo tracking-wide leading-tight">BEM-CASADOS ARTESANAIS</span>
+            <span class="w-16 h-px bg-marca-dourado my-2"></span>
+            <span class="font-serifa italic text-base text-marca-texto">Personalize a cor de seu evento</span>
+            <span class="text-[11px] text-marca-suave mt-2">Mogi das Cruzes - SP</span>
+          </div>
+
+          <div class="sm:w-7/12 w-full bg-white rounded-2xl p-3.5 shadow-lg border border-marca-areia">
+            <div class="grid grid-cols-3 gap-2 bg-[#F3EFE8] p-2.5 rounded-xl">
+              <div class="aspect-square rounded-xl textura-crepom relative flex items-center justify-center shadow-xs" style="background-color:#7A9159;">
+                <span class="absolute inset-x-0 h-2.5 bg-[#5E743D]"></span>
+                <span class="absolute inset-y-0 w-2.5 bg-[#5E743D]"></span>
+                <span class="w-4 h-4 rounded-full bg-[#5E743D] border border-white/40 z-10"></span>
+              </div>
+              <div class="aspect-square rounded-xl textura-crepom relative flex items-center justify-center shadow-xs" style="background-color:#A81C6E;">
+                <span class="absolute inset-x-0 h-2.5 bg-[#7D1150]"></span>
+                <span class="absolute inset-y-0 w-2.5 bg-[#7D1150]"></span>
+                <span class="w-4 h-4 rounded-full bg-[#7D1150] border border-white/40 z-10"></span>
+              </div>
+              <div class="aspect-square rounded-xl textura-crepom relative flex items-center justify-center shadow-xs" style="background-color:#4E7C36;">
+                <span class="absolute inset-x-0 h-2.5 bg-[#7C9856]"></span>
+                <span class="absolute inset-y-0 w-2.5 bg-[#7C9856]"></span>
+                <span class="w-4 h-4 rounded-full bg-[#7C9856] border border-white/40 z-10"></span>
+              </div>
+              <div class="aspect-square rounded-xl textura-crepom relative flex items-center justify-center shadow-xs" style="background-color:#F6EEF2;">
+                <span class="absolute inset-x-0 h-2.5 bg-[#75144B]"></span>
+                <span class="absolute inset-y-0 w-2.5 bg-[#75144B]"></span>
+                <span class="w-4 h-4 rounded-full bg-[#75144B] border border-white/40 z-10"></span>
+              </div>
+              <div class="aspect-square rounded-xl textura-crepom relative flex items-center justify-center shadow-xs" style="background-color:#4A7B33;">
+                <span class="absolute inset-x-0 h-2.5 bg-[#75144B]"></span>
+                <span class="absolute inset-y-0 w-2.5 bg-[#75144B]"></span>
+                <span class="w-4 h-4 rounded-full bg-[#75144B] border border-white/40 z-10"></span>
+              </div>
+              <div class="aspect-square rounded-xl textura-crepom relative flex items-center justify-center shadow-xs" style="background-color:#B8247E;">
+                <span class="absolute inset-x-0 h-2.5 bg-[#7C9856]"></span>
+                <span class="absolute inset-y-0 w-2.5 bg-[#7C9856]"></span>
+                <span class="w-4 h-4 rounded-full bg-[#7C9856] border border-white/40 z-10"></span>
+              </div>
+            </div>
+            <p class="text-[10px] text-center text-marca-suave mt-2">
+              Ao publicar no Netlify com o arquivo <strong>Degustação 6 unidades.jpg</strong> na mesma pasta, sua foto real aparecerá aqui automaticamente.
+            </p>
+          </div>
+        </div>
+      `;
+    };
+
     // Configura a paleta da marca e as fontes utilizadas no site
     tailwind.config = {
       theme: {
@@ -160,6 +256,43 @@
     }
     .acordeao-interno {
       overflow: hidden;
+    }
+
+    /* Carrossel Editorial em Cards com Destaque Central */
+    .trilho-galeria {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      padding: 0.75rem 1.5rem;
+    }
+    .trilho-galeria::-webkit-scrollbar {
+      display: none;
+    }
+    .card-galeria {
+      flex: 0 0 84%;
+      scroll-snap-align: center;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, box-shadow 0.45s ease;
+      opacity: 0.72;
+      transform: scale(0.94);
+    }
+    @media (min-width: 768px) {
+      .card-galeria {
+        flex: 0 0 48%;
+      }
+    }
+    @media (min-width: 1024px) {
+      .card-galeria {
+        flex: 0 0 42%;
+      }
+    }
+    .card-galeria.ativo {
+      opacity: 1;
+      transform: scale(1);
+      box-shadow: 0 22px 45px -18px rgba(40, 35, 30, 0.28);
     }
   </style>
 </head>
@@ -314,49 +447,30 @@
   </section>
 
   <!-- ===================================================================== -->
-  <!-- 3. CARROSSEL VISUAL: CARTELAS DE CORES & GALERIA DO ATELIÊ            -->
+  <!-- 3. CARROSSEL VISUAL: GALERIA DE INSPIRAÇÕES & PRODUÇÃO               -->
   <!-- ===================================================================== -->
   <section id="cartelas-galeria" class="py-12 sm:py-16 bg-marca-creme relative border-y border-marca-areia/70">
     <div class="max-w-6xl mx-auto px-4 sm:px-8 lg:px-10">
-      <div class="text-center max-w-3xl mx-auto mb-12 revelar-bloco">
+      <div class="text-center max-w-3xl mx-auto mb-10 revelar-bloco">
         <span class="text-xs uppercase tracking-[0.26em] text-marca-dourado font-semibold block mb-3">
-          Escolha Visualmente Antes de Calcular
+          CONHEÇA NOSSO ATELIÊ &amp; DETALHES
         </span>
         <h2 class="font-serifa text-3xl sm:text-5xl text-marca-texto mb-4">
-          Cartelas de Cores &amp; Galeria do Ateliê
+          Galeria de Inspirações &amp; Produção
         </h2>
         <p class="text-marca-suave text-sm sm:text-base font-light leading-relaxed">
-          Navegue pelas cartelas oficiais do <strong>Papel Crepom Importado 140g</strong> e das <strong>Fitas de Cetim</strong>, além de fotos reais das nossas caixas. Ao tocar em qualquer amostra de cor, ela já fica selecionada automaticamente na calculadora.
+          Navegue pela nossa galeria e veja de perto o carinho e o acabamento em cada detalhe dos nossos bem-casados.
         </p>
       </div>
 
-      <!-- Abas de Navegação do Carrossel -->
-      <div class="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5 mb-8 revelar-bloco" id="abas-carrossel">
-        <button type="button" data-slide="0" class="aba-carrossel ativa px-3.5 sm:px-4 py-2.5 rounded-full text-xs font-semibold bg-marca-indigo text-white shadow-xs transition-all">
-          1. Cartela Papel 140g (48 cores)
-        </button>
-        <button type="button" data-slide="1" class="aba-carrossel px-3.5 sm:px-4 py-2.5 rounded-full text-xs font-semibold bg-marca-branco text-marca-texto border border-marca-areia hover:border-marca-dourado transition-all">
-          2. Cartela Fitas de Cetim (70 cores)
-        </button>
-        <button type="button" data-slide="2" class="aba-carrossel px-3.5 sm:px-4 py-2.5 rounded-full text-xs font-semibold bg-marca-branco text-marca-texto border border-marca-areia hover:border-marca-dourado transition-all">
-          3. Produção Artesanal
-        </button>
-        <button type="button" data-slide="3" class="aba-carrossel px-3.5 sm:px-4 py-2.5 rounded-full text-xs font-semibold bg-marca-branco text-marca-texto border border-marca-areia hover:border-marca-dourado transition-all">
-          4. Estante de Casamento
-        </button>
-        <button type="button" data-slide="4" class="aba-carrossel px-3.5 sm:px-4 py-2.5 rounded-full text-xs font-semibold bg-marca-branco text-marca-texto border border-marca-areia hover:border-marca-dourado transition-all">
-          5. Caixa de Transporte
-        </button>
-      </div>
-
-      <!-- Palco Principal do Carrossel -->
-      <div class="relative bg-marca-branco rounded-[2rem] border border-marca-areia shadow-md px-5 py-6 sm:p-8 revelar-bloco">
+      <!-- Palco do Carrossel Editorial -->
+      <div class="relative revelar-bloco">
         <!-- Botão Anterior -->
         <button
-          id="btn-slide-anterior"
+          id="btn-galeria-anterior"
           type="button"
-          aria-label="Slide anterior"
-          class="hidden sm:flex absolute left-2 sm:left-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-marca-branco/95 hover:bg-marca-indigo text-marca-indigo hover:text-white border border-marca-areia shadow-md items-center justify-center transition-all"
+          aria-label="Foto anterior"
+          class="hidden sm:flex absolute left-1 sm:left-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-marca-branco/95 hover:bg-marca-indigo text-marca-indigo hover:text-white border border-marca-areia shadow-md items-center justify-center transition-all"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
@@ -365,163 +479,21 @@
 
         <!-- Botão Próximo -->
         <button
-          id="btn-slide-proximo"
+          id="btn-galeria-proximo"
           type="button"
-          aria-label="Próximo slide"
-          class="hidden sm:flex absolute right-2 sm:right-4 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-marca-branco/95 hover:bg-marca-indigo text-marca-indigo hover:text-white border border-marca-areia shadow-md items-center justify-center transition-all"
+          aria-label="Próxima foto"
+          class="hidden sm:flex absolute right-1 sm:right-3 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-marca-branco/95 hover:bg-marca-indigo text-marca-indigo hover:text-white border border-marca-areia shadow-md items-center justify-center transition-all"
         >
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
           </svg>
         </button>
 
-        <!-- SLIDE 0: CARTELA VISUAL DO PAPEL CREPOM IMPORTADO 140g (48 CORES) -->
-        <div class="slide-carrossel" data-indice="0">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-marca-creme">
-            <div>
-              <h3 class="font-serifa text-2xl sm:text-3xl text-marca-indigo font-semibold">
-                Papel Crepom Importado 140g — Cartela Oficial
-              </h3>
-              <p class="text-xs sm:text-sm text-marca-suave">
-                Apenas as 48 tonalidades exclusivas da gramatura 140g e seus respectivos códigos. <strong>Clique em uma amostra</strong> para selecioná-la na calculadora.
-              </p>
-            </div>
-            <button
-              type="button"
-              onclick="abrirLightboxCartela('papel')"
-              class="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2 rounded-full bg-marca-creme hover:bg-marca-marfim border border-marca-areia text-xs font-semibold text-marca-indigo transition-colors"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6" />
-              </svg>
-              <span>Ampliar Cartela</span>
-            </button>
-          </div>
+        <!-- Trilho de Cards (populado via GALERIA_ATELIE_IMAGENS) -->
+        <div id="trilho-galeria-atelie" class="trilho-galeria"></div>
 
-          <div id="grade-cartela-papel-140g" class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-2.5 max-h-[520px] overflow-y-auto pr-1"></div>
-        </div>
-
-        <!-- SLIDE 1: CARTELA VISUAL DAS 70 FITAS DE CETIM -->
-        <div class="slide-carrossel hidden" data-indice="1">
-          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-marca-creme">
-            <div>
-              <h3 class="font-serifa text-2xl sm:text-3xl text-marca-indigo font-semibold">
-                Fitas de Cetim — Cartela com 70 Cores
-              </h3>
-              <p class="text-xs sm:text-sm text-marca-suave">
-                Disponíveis nas larguras de 10mm e 15mm. <strong>Clique em uma fita</strong> para selecioná-la automaticamente na calculadora.
-              </p>
-            </div>
-            <button
-              type="button"
-              onclick="abrirLightboxCartela('fita')"
-              class="self-start sm:self-center inline-flex items-center gap-2 px-4 py-2 rounded-full bg-marca-creme hover:bg-marca-marfim border border-marca-areia text-xs font-semibold text-marca-indigo transition-colors"
-            >
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16zm0-11v6m-3-3h6" />
-              </svg>
-              <span>Ampliar Cartela</span>
-            </button>
-          </div>
-
-          <div id="grade-cartela-fitas" class="grid grid-cols-2 sm:grid-cols-5 md:grid-cols-7 lg:grid-cols-10 gap-2.5 max-h-[520px] overflow-y-auto pr-1"></div>
-        </div>
-
-        <!-- SLIDE 2: PRODUÇÃO ARTESANAL -->
-        <div class="slide-carrossel hidden" data-indice="2">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-7">
-              <div
-                onclick="abrirLightboxFoto('Produção artesanal.jpeg', 'Fornada artesanal com recheio cremoso de doce de leite')"
-                class="cursor-zoom-in relative rounded-2xl overflow-hidden border border-marca-areia bg-marca-creme aspect-[16/10] group"
-              >
-                <img
-                  src="Produção artesanal.jpeg"
-                  alt="Bem-casados artesanais em produção no forno"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  onerror="this.src='https://placehold.co/900x600/FAF7F2/261875?text=Producao+Artesanal';"
-                />
-                <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-marca-branco/90 text-[11px] font-semibold text-marca-indigo">
-                  Clique para ampliar
-                </span>
-              </div>
-            </div>
-            <div class="lg:col-span-5 space-y-4">
-              <span class="text-xs uppercase tracking-[0.22em] text-marca-dourado font-semibold">Confeitaria Fresca</span>
-              <h3 class="font-serifa text-3xl text-marca-texto">Massa Leve &amp; Doce de Leite Cremoso</h3>
-              <p class="text-sm text-marca-suave leading-relaxed font-light">
-                Assados em pequenas fornadas sempre próximo à data do evento para manter a maciez do pão-de-ló e a cremosidade do recheio sem gosto residual de ovo. Validade de 5 dias em temperatura ambiente e, após esse período, 7 dias em refrigeração.
-              </p>
-              <a href="#calculadora" class="inline-block px-6 py-3 rounded-full bg-marca-indigo text-white text-xs uppercase tracking-[0.18em] font-semibold">
-                Calcular Meu Evento
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- SLIDE 3: ESTANTE DE CASAMENTO -->
-        <div class="slide-carrossel hidden" data-indice="3">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-7">
-              <div
-                onclick="abrirLightboxFoto('Estante de casamento.jpg', 'Estante de casamento repleta de bem-casados em verde musgo')"
-                class="cursor-zoom-in relative rounded-2xl overflow-hidden border border-marca-areia bg-marca-creme aspect-[16/10] group"
-              >
-                <img
-                  src="Estante de casamento.jpg"
-                  alt="Estante de madeira com dezenas de bem-casados em verde musgo"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  onerror="this.src='https://placehold.co/900x600/FAF7F2/261875?text=Estante+de+Casamento';"
-                />
-                <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-marca-branco/90 text-[11px] font-semibold text-marca-indigo">
-                  Clique para ampliar
-                </span>
-              </div>
-            </div>
-            <div class="lg:col-span-5 space-y-4">
-              <span class="text-xs uppercase tracking-[0.22em] text-marca-dourado font-semibold">Eventos &amp; Recepções</span>
-              <h3 class="font-serifa text-3xl text-marca-texto">Presença Marcante na Mesa de Saída</h3>
-              <p class="text-sm text-marca-suave leading-relaxed font-light">
-                O acabamento encorpado do papel crepom importado 140g e o brilho da fita de cetim transformam os bem-casados em parte da decoração da festa.
-              </p>
-              <a href="#calculadora" class="inline-block px-6 py-3 rounded-full bg-marca-indigo text-white text-xs uppercase tracking-[0.18em] font-semibold">
-                Simular Quantidade
-              </a>
-            </div>
-          </div>
-        </div>
-
-        <!-- SLIDE 4: CAIXA DE TRANSPORTE -->
-        <div class="slide-carrossel hidden" data-indice="4">
-          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            <div class="lg:col-span-7">
-              <div
-                onclick="abrirLightboxFoto('Caixa transporte.jpeg', 'Caixa de transporte para 100 unidades com divisórias e guia de cuidados e conservação')"
-                class="cursor-zoom-in relative rounded-2xl overflow-hidden border border-marca-areia bg-marca-creme aspect-[16/10] group"
-              >
-                <img
-                  src="Caixa transporte.jpeg"
-                  alt="Caixa de transporte estruturada com colmeias para 100 unidades"
-                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                  onerror="this.src='https://placehold.co/900x600/FAF7F2/261875?text=Caixa+de+Transporte';"
-                />
-                <span class="absolute bottom-3 right-3 px-3 py-1 rounded-full bg-marca-branco/90 text-[11px] font-semibold text-marca-indigo">
-                  Clique para ampliar
-                </span>
-              </div>
-            </div>
-            <div class="lg:col-span-5 space-y-4">
-              <span class="text-xs uppercase tracking-[0.22em] text-marca-dourado font-semibold">Retirada no Ateliê</span>
-              <h3 class="font-serifa text-3xl text-marca-texto">Caixa de Transporte</h3>
-              <p class="text-sm text-marca-suave leading-relaxed font-light">
-                Todas as encomendas já são entregues acomodadas em caixas estruturadas com divisórias individuais para até 100 unidades, acompanhadas do cartão de agradecimento e guia de cuidados. <strong>Não realizamos envio:</strong> você pode retirar no ateliê ou solicitar Uber Entrega por sua conta.
-              </p>
-              <a href="#degustacao" class="inline-block px-6 py-3 rounded-full bg-marca-creme border border-marca-areia text-marca-indigo text-xs uppercase tracking-[0.18em] font-semibold">
-                Pedir Degustação
-              </a>
-            </div>
-          </div>
-        </div>
+        <!-- Bolinhas Indicadoras (Dots) -->
+        <div id="dots-galeria-atelie" class="flex items-center justify-center gap-2 mt-6"></div>
       </div>
     </div>
   </section>
@@ -1199,101 +1171,17 @@
     const VALOR_CAIXA_DEGUSTACAO = 42.00;
     const MINIMO_UNIDADES_ABATIMENTO = 125;
 
-    // Fallback visual caso o arquivo local "Degustação 6 unidades.jpg" ainda não esteja na pasta
-    window.mostrarPreviaCaixaDegustacao = function (imgEl) {
-      if (!imgEl || !imgEl.parentElement) return;
-      const container = imgEl.parentElement;
-      container.innerHTML = `
-        <div class="p-6 sm:p-8 bg-gradient-to-br from-[#FAF7F2] via-[#F6F1E7] to-[#EFE7D8] flex flex-col sm:flex-row items-center gap-6">
-          <div class="flex flex-col items-center text-center sm:w-5/12 shrink-0">
-            <div class="w-24 h-24 rounded-full bg-marca-indigo shadow-md mb-3 overflow-hidden">
-              <svg viewBox="0 0 260 260" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
-                <circle cx="130" cy="130" r="128" fill="#261875" />
-                <g fill="#FFFFFF" font-family="'Arial Rounded MT Bold', 'Plus Jakarta Sans', sans-serif" font-weight="900">
-                  <rect x="52" y="34" width="42" height="60" rx="20" />
-                  <circle cx="73" cy="56" r="9" fill="#261875" />
-                  <rect x="65" y="74" width="16" height="22" rx="7" fill="#261875" />
-                  <rect x="98" y="37" width="56" height="48" rx="8" />
-                  <rect x="114" y="53" width="8" height="34" rx="4" fill="#261875" />
-                  <rect x="130" y="53" width="8" height="34" rx="4" fill="#261875" />
-                  <rect x="122" y="35" width="8" height="14" rx="4" fill="#261875" />
-                  <rect x="158" y="37" width="54" height="76" rx="26" />
-                  <rect x="177" y="58" width="16" height="34" rx="8" fill="#261875" />
-                  <rect x="26" y="99" width="70" height="70" rx="14" />
-                  <rect x="47" y="114" width="24" height="13" rx="6" fill="#261875" />
-                  <rect x="47" y="140" width="26" height="14" rx="7" fill="#261875" />
-                  <rect x="86" y="128" width="14" height="11" rx="4" fill="#261875" />
-                  <rect x="101" y="94" width="55" height="62" rx="10" />
-                  <rect x="122" y="110" width="36" height="10" rx="5" fill="#261875" />
-                  <rect x="122" y="131" width="36" height="10" rx="5" fill="#261875" />
-                  <rect x="160" y="117" width="50" height="44" rx="8" />
-                  <rect x="174" y="132" width="7" height="31" rx="3.5" fill="#261875" />
-                  <rect x="188" y="132" width="7" height="31" rx="3.5" fill="#261875" />
-                  <rect x="181" y="115" width="7" height="13" rx="3.5" fill="#261875" />
-                  <rect x="43" y="175" width="35" height="36" rx="14" />
-                  <rect x="57" y="187" width="24" height="12" rx="5" fill="#261875" />
-                  <rect x="81" y="175" width="34" height="36" rx="14" />
-                  <circle cx="98" cy="187" r="5.5" fill="#261875" />
-                  <rect x="93" y="199" width="10" height="14" rx="4" fill="#261875" />
-                  <rect x="118" y="175" width="33" height="36" rx="11" />
-                  <rect x="131" y="184" width="22" height="5" rx="2.5" fill="#261875" />
-                  <rect x="116" y="196" width="22" height="5" rx="2.5" fill="#261875" />
-                  <rect x="155" y="167" width="44" height="54" rx="20" />
-                  <circle cx="177" cy="186" r="7" fill="#261875" />
-                  <rect x="171" y="203" width="12" height="20" rx="5" fill="#261875" />
-                  <rect x="103" y="216" width="22" height="29" rx="7" />
-                  <rect x="110" y="223" width="8" height="15" rx="4" fill="#261875" />
-                  <rect x="129" y="216" width="22" height="29" rx="11" />
-                  <rect x="136" y="223" width="8" height="15" rx="4" fill="#261875" />
-                </g>
-              </svg>
-            </div>
-            <span class="font-serifa text-lg font-bold text-marca-indigo tracking-wide leading-tight">BEM-CASADOS ARTESANAIS</span>
-            <span class="w-16 h-px bg-marca-dourado my-2"></span>
-            <span class="font-serifa italic text-base text-marca-texto">Personalize a cor de seu evento</span>
-            <span class="text-[11px] text-marca-suave mt-2">Mogi das Cruzes - SP</span>
-          </div>
-
-          <div class="sm:w-7/12 w-full bg-white rounded-2xl p-3.5 shadow-lg border border-marca-areia">
-            <div class="grid grid-cols-3 gap-2 bg-[#F3EFE8] p-2.5 rounded-xl">
-              <div class="aspect-square rounded-xl textura-crepom relative flex items-center justify-center shadow-xs" style="background-color:#7A9159;">
-                <span class="absolute inset-x-0 h-2.5 bg-[#5E743D]"></span>
-                <span class="absolute inset-y-0 w-2.5 bg-[#5E743D]"></span>
-                <span class="w-4 h-4 rounded-full bg-[#5E743D] border border-white/40 z-10"></span>
-              </div>
-              <div class="aspect-square rounded-xl textura-crepom relative flex items-center justify-center shadow-xs" style="background-color:#A81C6E;">
-                <span class="absolute inset-x-0 h-2.5 bg-[#7D1150]"></span>
-                <span class="absolute inset-y-0 w-2.5 bg-[#7D1150]"></span>
-                <span class="w-4 h-4 rounded-full bg-[#7D1150] border border-white/40 z-10"></span>
-              </div>
-              <div class="aspect-square rounded-xl textura-crepom relative flex items-center justify-center shadow-xs" style="background-color:#4E7C36;">
-                <span class="absolute inset-x-0 h-2.5 bg-[#7C9856]"></span>
-                <span class="absolute inset-y-0 w-2.5 bg-[#7C9856]"></span>
-                <span class="w-4 h-4 rounded-full bg-[#7C9856] border border-white/40 z-10"></span>
-              </div>
-              <div class="aspect-square rounded-xl textura-crepom relative flex items-center justify-center shadow-xs" style="background-color:#F6EEF2;">
-                <span class="absolute inset-x-0 h-2.5 bg-[#75144B]"></span>
-                <span class="absolute inset-y-0 w-2.5 bg-[#75144B]"></span>
-                <span class="w-4 h-4 rounded-full bg-[#75144B] border border-white/40 z-10"></span>
-              </div>
-              <div class="aspect-square rounded-xl textura-crepom relative flex items-center justify-center shadow-xs" style="background-color:#4A7B33;">
-                <span class="absolute inset-x-0 h-2.5 bg-[#75144B]"></span>
-                <span class="absolute inset-y-0 w-2.5 bg-[#75144B]"></span>
-                <span class="w-4 h-4 rounded-full bg-[#75144B] border border-white/40 z-10"></span>
-              </div>
-              <div class="aspect-square rounded-xl textura-crepom relative flex items-center justify-center shadow-xs" style="background-color:#B8247E;">
-                <span class="absolute inset-x-0 h-2.5 bg-[#7C9856]"></span>
-                <span class="absolute inset-y-0 w-2.5 bg-[#7C9856]"></span>
-                <span class="w-4 h-4 rounded-full bg-[#7C9856] border border-white/40 z-10"></span>
-              </div>
-            </div>
-            <p class="text-[10px] text-center text-marca-suave mt-2">
-              Ao publicar no Netlify com o arquivo <strong>Degustação 6 unidades.jpg</strong> na mesma pasta, sua foto real aparecerá aqui automaticamente.
-            </p>
-          </div>
-        </div>
-      `;
-    };
+    // =====================================================================
+    // LISTA LIVRE DE IMAGENS DO CARROSSEL (adicione, remova ou troque aqui)
+    // Basta colocar os arquivos de imagem na mesma pasta do index.html no Git.
+    // Se alguma imagem não existir ou o array ficar vazio, o carrossel se ajusta sozinho.
+    // =====================================================================
+    const GALERIA_ATELIE_IMAGENS = [
+      // Exemplo de uso (descomente ou substitua pelos nomes dos seus arquivos):
+      // { src: 'foto-01.jpg', legenda: 'Detalhe do laço' },
+      // { src: 'foto-02.jpg', legenda: 'Mesa de bem-casados' },
+      // { src: 'foto-03.jpg', legenda: 'Acabamento artesanal' }
+    ];
 
     // 48 CORES OFICIAIS DO PAPEL CREPOM IMPORTADO 140g
     const CORES_PAPEL_140G = [
@@ -1450,67 +1338,6 @@
       return largura === '15mm' ? +(precoBase10mm + 0.10).toFixed(2) : precoBase10mm;
     }
 
-    function renderizarCartelaPapelCarrossel(containerDestino, fecharModalAoClicar = false) {
-      try {
-        containerDestino.innerHTML = '';
-        CORES_PAPEL_140G.forEach(item => {
-          const selecionado = estadoPedido.papel.codigo === item.codigo;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = `group text-left p-2 rounded-xl border transition-all bg-marca-branco hover:border-marca-indigo ${
-            selecionado ? 'border-2 border-marca-indigo ring-2 ring-marca-indigo/20' : 'border-marca-areia'
-          }`;
-          btn.innerHTML = `
-            <div class="w-full h-11 rounded-lg textura-crepom border border-black/15 mb-1.5 shadow-inner" style="background-color: ${item.hex};"></div>
-            <div class="flex items-center justify-between gap-1">
-              <span class="text-xs font-bold text-marca-indigo">${item.codigo}</span>
-              <span class="text-[10px] text-marca-suave">140g</span>
-            </div>
-            <span class="block text-[11px] text-marca-texto truncate mt-0.5" title="${item.nome}">${item.nome}</span>
-          `;
-          btn.addEventListener('click', () => {
-            selecionarPapel(item);
-            if (fecharModalAoClicar) {
-              fecharLightbox();
-              document.getElementById('calculadora').scrollIntoView({ behavior: 'smooth' });
-            }
-          });
-          containerDestino.appendChild(btn);
-        });
-      } catch (erro) {
-        console.error('Erro ao renderizar cartela de papel:', erro);
-      }
-    }
-
-    function renderizarCartelaFitasCarrossel(containerDestino, fecharModalAoClicar = false) {
-      try {
-        containerDestino.innerHTML = '';
-        CORES_FITA_CETIM.forEach(item => {
-          const selecionado = estadoPedido.fita.codigo === item.codigo;
-          const btn = document.createElement('button');
-          btn.type = 'button';
-          btn.className = `group text-center p-2 rounded-xl border transition-all bg-marca-branco hover:border-marca-indigo flex flex-col items-center ${
-            selecionado ? 'border-2 border-marca-indigo ring-2 ring-marca-indigo/20' : 'border-marca-areia'
-          }`;
-          btn.innerHTML = `
-            <div class="w-8 h-12 rounded-md textura-cetim border border-black/15 mb-1.5 shadow-xs" style="background-color: ${item.hex};"></div>
-            <span class="text-[11px] font-bold text-marca-indigo leading-tight">${item.codigo}</span>
-            <span class="block w-full text-[10px] text-marca-suave truncate mt-0.5" title="${item.nome}">${item.nome}</span>
-          `;
-          btn.addEventListener('click', () => {
-            selecionarFita(item);
-            if (fecharModalAoClicar) {
-              fecharLightbox();
-              document.getElementById('calculadora').scrollIntoView({ behavior: 'smooth' });
-            }
-          });
-          containerDestino.appendChild(btn);
-        });
-      } catch (erro) {
-        console.error('Erro ao renderizar cartela de fitas:', erro);
-      }
-    }
-
     function renderizarSeletorPapelCalculadora() {
       const container = document.getElementById('seletor-cores-papel');
       container.innerHTML = '';
@@ -1555,14 +1382,12 @@
 
     function selecionarPapel(item) {
       estadoPedido.papel = item;
-      renderizarCartelaPapelCarrossel(document.getElementById('grade-cartela-papel-140g'));
       renderizarSeletorPapelCalculadora();
       atualizarCalculadoraEWhatsApp();
     }
 
     function selecionarFita(item) {
       estadoPedido.fita = item;
-      renderizarCartelaFitasCarrossel(document.getElementById('grade-cartela-fitas'));
       renderizarSeletorFitaCalculadora();
       atualizarCalculadoraEWhatsApp();
     }
@@ -1672,53 +1497,158 @@
       document.getElementById('link-whatsapp-degustacao').setAttribute('href', url);
     }
 
-    // Controle do Carrossel Visual (5 Slides)
-    let slideAtual = 0;
-    const totalSlides = 5;
+    // Controle do Carrossel Livre da Galeria do Ateliê
+    let indiceGaleria = 0;
 
-    function irParaSlide(indice) {
-      slideAtual = (indice + totalSlides) % totalSlides;
+    function atualizarEstadoCarrossel() {
+      const trilho = document.getElementById('trilho-galeria-atelie');
+      const dots = document.getElementById('dots-galeria-atelie');
+      const btnAnt = document.getElementById('btn-galeria-anterior');
+      const btnProx = document.getElementById('btn-galeria-proximo');
+      if (!trilho || !dots) return;
 
-      document.querySelectorAll('.slide-carrossel').forEach(slide => {
-        slide.classList.toggle('hidden', parseInt(slide.dataset.indice, 10) !== slideAtual);
-      });
+      const cards = Array.from(trilho.querySelectorAll('.card-galeria'));
 
-      document.querySelectorAll('.aba-carrossel').forEach(aba => {
-        const ativa = parseInt(aba.dataset.slide, 10) === slideAtual;
-        aba.classList.toggle('bg-marca-indigo', ativa);
-        aba.classList.toggle('text-white', ativa);
-        aba.classList.toggle('bg-marca-branco', !ativa);
-        aba.classList.toggle('text-marca-texto', !ativa);
-        aba.classList.toggle('border', !ativa);
-        aba.classList.toggle('border-marca-areia', !ativa);
-      });
-    }
+      // Mantém a dobra visível mesmo sem imagens carregadas no preview
+      if (!cards.length) {
+        dots.innerHTML = '';
+        dots.classList.add('hidden');
+        if (btnAnt) btnAnt.style.display = 'none';
+        if (btnProx) btnProx.style.display = 'none';
 
-    // Lightbox para ampliação das cartelas e fotos
-    function abrirLightboxCartela(tipo) {
-      const modal = document.getElementById('modal-lightbox');
-      const titulo = document.getElementById('titulo-lightbox');
-      const conteudo = document.getElementById('conteudo-lightbox');
-
-      if (tipo === 'papel') {
-        titulo.textContent = 'Cartela Oficial — Papel Crepom Importado 140g (48 Cores)';
-        const grade = document.createElement('div');
-        grade.className = 'grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-3';
-        conteudo.innerHTML = '<p class="text-xs text-marca-suave mb-4">Clique em qualquer amostra para selecionar o código direto na calculadora.</p>';
-        conteudo.appendChild(grade);
-        renderizarCartelaPapelCarrossel(grade, true);
-      } else {
-        titulo.textContent = 'Cartela Oficial — Fitas de Cetim (70 Cores)';
-        const grade = document.createElement('div');
-        grade.className = 'grid grid-cols-2 sm:grid-cols-5 md:grid-cols-7 gap-3';
-        conteudo.innerHTML = '<p class="text-xs text-marca-suave mb-4">Clique em qualquer fita para selecionar o código direto na calculadora.</p>';
-        conteudo.appendChild(grade);
-        renderizarCartelaFitasCarrossel(grade, true);
+        if (!trilho.querySelector('.aviso-galeria-vazia')) {
+          const aviso = document.createElement('div');
+          aviso.className = 'aviso-galeria-vazia w-full max-w-2xl mx-auto rounded-3xl border border-dashed border-marca-dourado/60 bg-marca-branco/80 px-6 py-12 text-center shadow-xs';
+          aviso.innerHTML = `
+            <p class="font-serifa text-2xl sm:text-3xl text-marca-indigo mb-2">Sua galeria está pronta</p>
+            <p class="text-sm text-marca-suave leading-relaxed">
+              Adicione quantas fotos quiser no array <code class="px-1.5 py-0.5 rounded bg-marca-creme text-marca-indigo text-xs font-semibold">GALERIA_ATELIE_IMAGENS</code> junto com o <code class="px-1.5 py-0.5 rounded bg-marca-creme text-marca-indigo text-xs font-semibold">index.html</code> no Git para exibi-las aqui em carrossel.
+            </p>
+          `;
+          trilho.appendChild(aviso);
+        }
+        return;
       }
 
-      modal.classList.remove('hidden');
+      const avisoExistente = trilho.querySelector('.aviso-galeria-vazia');
+      if (avisoExistente) avisoExistente.remove();
+
+      // Ajusta o índice caso algum card tenha sido removido por erro de carregamento
+      if (indiceGaleria >= cards.length) indiceGaleria = cards.length - 1;
+      if (indiceGaleria < 0) indiceGaleria = 0;
+
+      // Recria os dots apenas para os cards válidos
+      dots.innerHTML = '';
+      cards.forEach((card, i) => {
+        card.classList.toggle('ativo', i === indiceGaleria);
+
+        const dot = document.createElement('button');
+        dot.type = 'button';
+        dot.setAttribute('aria-label', `Ver foto ${i + 1}`);
+        dot.className = `h-2.5 rounded-full transition-all ${
+          i === indiceGaleria ? 'w-7 bg-marca-indigo' : 'w-2.5 bg-marca-areia hover:bg-marca-dourado'
+        }`;
+        dot.addEventListener('click', () => irParaGaleria(i));
+        dots.appendChild(dot);
+      });
+
+      // Mostra ou oculta as setas conforme a quantidade de fotos válidas
+      const mostrarNavegacao = cards.length > 1;
+      if (btnAnt) btnAnt.style.display = mostrarNavegacao ? '' : 'none';
+      if (btnProx) btnProx.style.display = mostrarNavegacao ? '' : 'none';
+      dots.classList.toggle('hidden', !mostrarNavegacao);
     }
 
+    function renderizarGaleriaAtelie() {
+      const trilho = document.getElementById('trilho-galeria-atelie');
+      const dots = document.getElementById('dots-galeria-atelie');
+      if (!trilho || !dots) return;
+
+      trilho.innerHTML = '';
+      dots.innerHTML = '';
+
+      if (!Array.isArray(GALERIA_ATELIE_IMAGENS) || !GALERIA_ATELIE_IMAGENS.length) {
+        atualizarEstadoCarrossel();
+        return;
+      }
+
+      GALERIA_ATELIE_IMAGENS.forEach((foto) => {
+        if (!foto || !foto.src) return;
+
+        const legendaTexto = (foto.legenda || '').trim();
+        const card = document.createElement('div');
+        card.className = 'card-galeria rounded-3xl overflow-hidden border border-marca-areia bg-marca-branco relative cursor-zoom-in';
+
+        const imgWrap = document.createElement('div');
+        imgWrap.className = 'aspect-[4/3] w-full overflow-hidden bg-marca-creme';
+
+        const img = document.createElement('img');
+        img.src = foto.src;
+        img.alt = legendaTexto || 'Foto da galeria Amo Bem Casado';
+        img.className = 'w-full h-full object-cover';
+
+        // Remove apenas este card se o arquivo não existir ou falhar ao carregar
+        const removerCardInvalido = () => {
+          if (card.isConnected) {
+            card.remove();
+            atualizarEstadoCarrossel();
+          }
+        };
+
+        img.addEventListener('error', removerCardInvalido);
+        img.addEventListener('load', () => {
+          if (img.naturalWidth === 0) removerCardInvalido();
+        });
+
+        imgWrap.appendChild(img);
+        card.appendChild(imgWrap);
+
+        if (legendaTexto) {
+          const legendaDiv = document.createElement('div');
+          legendaDiv.className = 'absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-5 py-4';
+          legendaDiv.innerHTML = `<p class="font-serifa text-lg sm:text-xl text-white font-medium tracking-wide">${legendaTexto}</p>`;
+          card.appendChild(legendaDiv);
+        }
+
+        card.addEventListener('click', () => {
+          const cardsAtuais = Array.from(trilho.querySelectorAll('.card-galeria'));
+          const idxAtual = cardsAtuais.indexOf(card);
+          if (idxAtual !== indiceGaleria) {
+            irParaGaleria(idxAtual);
+          } else {
+            abrirLightboxFoto(foto.src, legendaTexto || 'Galeria Amo Bem Casado');
+          }
+        });
+
+        trilho.appendChild(card);
+
+        // Verifica imediatamente imagens quebradas já em cache
+        if (img.complete && img.naturalWidth === 0) {
+          removerCardInvalido();
+        }
+      });
+
+      atualizarEstadoCarrossel();
+    }
+
+    function irParaGaleria(novoIndice) {
+      const trilho = document.getElementById('trilho-galeria-atelie');
+      if (!trilho) return;
+      const cards = Array.from(trilho.querySelectorAll('.card-galeria'));
+      const total = cards.length;
+      if (!total) return;
+
+      indiceGaleria = (novoIndice + total) % total;
+      atualizarEstadoCarrossel();
+
+      const cardAlvo = cards[indiceGaleria];
+      if (cardAlvo) {
+        const destino = cardAlvo.offsetLeft - (trilho.clientWidth - cardAlvo.clientWidth) / 2;
+        trilho.scrollTo({ left: Math.max(0, destino), behavior: 'smooth' });
+      }
+    }
+
+    // Lightbox para fotos ampliadas
     function abrirLightboxFoto(src, legenda) {
       const modal = document.getElementById('modal-lightbox');
       document.getElementById('titulo-lightbox').textContent = 'Galeria Amo Bem Casado';
@@ -1736,18 +1666,14 @@
     }
 
     document.addEventListener('DOMContentLoaded', () => {
-      // Inicializar Cartelas e Seletores
-      renderizarCartelaPapelCarrossel(document.getElementById('grade-cartela-papel-140g'));
-      renderizarCartelaFitasCarrossel(document.getElementById('grade-cartela-fitas'));
+      // Inicializar Galeria e Seletores da Calculadora
+      renderizarGaleriaAtelie();
       renderizarSeletorPapelCalculadora();
       renderizarSeletorFitaCalculadora();
 
-      // Eventos do Carrossel
-      document.getElementById('btn-slide-anterior').addEventListener('click', () => irParaSlide(slideAtual - 1));
-      document.getElementById('btn-slide-proximo').addEventListener('click', () => irParaSlide(slideAtual + 1));
-      document.querySelectorAll('.aba-carrossel').forEach(btn => {
-        btn.addEventListener('click', () => irParaSlide(parseInt(btn.dataset.slide, 10)));
-      });
+      // Eventos do Carrossel da Galeria
+      document.getElementById('btn-galeria-anterior').addEventListener('click', () => irParaGaleria(indiceGaleria - 1));
+      document.getElementById('btn-galeria-proximo').addEventListener('click', () => irParaGaleria(indiceGaleria + 1));
 
       // Eventos do Lightbox
       document.getElementById('btn-fechar-lightbox').addEventListener('click', fecharLightbox);
