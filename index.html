@@ -1736,7 +1736,7 @@
 
         const img = document.createElement('img');
         img.alt = legendaTexto || 'Foto da galeria Amo Bem Casado';
-        img.className = 'w-full h-full object-cover opacity-0 transition-opacity duration-300';
+        img.className = 'w-full h-full object-cover';
         img.src = candidatos[tentativaAtual];
 
         // Remove apenas este card caso nenhuma extensão exista ou falhe ao carregar
@@ -1758,10 +1758,26 @@
 
         img.addEventListener('error', tentarProximaExtensao);
         img.addEventListener('load', () => {
-          if (img.naturalWidth === 0) {
-            tentarProximaExtensao();
+          if (img.naturalWidth === 0) tentarProximaExtensao();
+        });
+
+        imgWrap.appendChild(img);
+        card.appendChild(imgWrap);
+
+        if (legendaTexto) {
+          const legendaDiv = document.createElement('div');
+          legendaDiv.className = 'absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/75 via-black/35 to-transparent px-5 py-4';
+          legendaDiv.innerHTML = `<p class="font-serifa text-lg sm:text-xl text-white font-medium tracking-wide">${legendaTexto}</p>`;
+          card.appendChild(legendaDiv);
+        }
+
+        card.addEventListener('click', () => {
+          const cardsAtuais = obterCardsGaleria();
+          const idxAtual = cardsAtuais.indexOf(card);
+          if (idxAtual !== indiceGaleria) {
+            irParaGaleria(idxAtual);
           } else {
-            img.classList.remove('opacity-0');
+            abrirLightboxGaleria(idxAtual);
           }
         });
 
