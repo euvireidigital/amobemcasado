@@ -8,7 +8,7 @@
   <!-- Tipografia Nupcial Editorial -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
 
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
@@ -129,6 +129,7 @@
           },
           fontFamily: {
             serifa: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            classica: ['"Alex Brush"', 'cursive'],
             sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif']
           }
         }
@@ -368,7 +369,7 @@
 
       <!-- Quadro Branco com Alto Contraste e Bordas Arredondadas -->
       <div class="bg-white/70 border border-marca-areia/70 rounded-[2rem] px-6 py-6 sm:px-12 sm:py-8 shadow-md mb-6 max-w-3xl">
-        <h1 class="font-serifa text-[34px] sm:text-6xl lg:text-[64px] font-semibold text-[#1B1410] leading-[1.08] tracking-tight mb-2">
+        <h1 class="font-serifa text-[36px] sm:text-[60px] lg:text-[68px] font-normal text-[#1B1410] leading-[1.1] tracking-tight mb-2">
           Bem-casados artesanais para casamentos e eventos
         </h1>
 
@@ -684,7 +685,7 @@
               </div>
             </div>
             <p class="text-[11px] sm:text-xs text-marca-suave mb-3">
-              Arraste a barra a partir de 50 unidades para simular — em 125 você desbloqueia o abatimento da Caixa de Degustação.
+              Arraste a barra a partir de 50 unidades para simular — em 125 você desbloqueia o crédito da Caixa de Degustação.
             </p>
 
             <input
@@ -699,14 +700,14 @@
 
             <div class="flex justify-between text-[11px] text-marca-suave mt-2 font-medium">
               <span>50</span>
-              <span>125 (Abatimento)</span>
+              <span>125 (Crédito)</span>
               <span>250</span>
               <span>375</span>
               <span>500 un.</span>
             </div>
           </div>
 
-          <!-- Regra de Abatimento da Caixa de Degustação (R$ 42,00 a partir de 125 unidades) -->
+          <!-- Regra de Crédito da Caixa de Degustação (R$ 42,00 a partir de 125 unidades) -->
           <div class="rounded-2xl bg-marca-branco border border-marca-dourado/60 p-4 space-y-2">
             <label class="flex items-start gap-3 cursor-pointer">
               <input
@@ -716,11 +717,11 @@
                 class="mt-1 w-4 h-4 rounded accent-marca-indigo cursor-pointer"
               />
               <span class="text-xs sm:text-sm text-marca-texto leading-snug">
-                <strong>Já adquiri ou vou pedir a Caixa de Degustação</strong> (abater <strong>R$ 42,00</strong> integralmente em encomendas a partir de <strong>125 unidades</strong>).
+                <strong>Já adquiri ou vou pedir a Caixa de Degustação</strong> (gerar crédito integral de <strong>R$ 42,00</strong> em encomendas a partir de <strong>125 unidades</strong>).
               </span>
             </label>
             <p id="status-regra-abatimento" class="text-xs font-medium text-emerald-700 pl-7">
-              Abatimento de R$ 42,00 aplicado! Seu pedido atingiu o mínimo de 125 unidades.
+              Crédito de R$ 42,00 aplicado! Seu pedido atingiu o mínimo de 125 unidades.
             </p>
           </div>
         </div>
@@ -736,120 +737,115 @@
 
           <!-- Contêiner Duplo: Ilustração à Esquerda + Cálculo dos Valores à Direita -->
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-            <!-- Lateral Esquerda: Ilustração Dinâmica Fiel ao Modelo desenho bem casado.webp -->
-            <div class="sm:col-span-5 rounded-2xl bg-marca-branco p-3.5 flex flex-col items-center justify-center border border-marca-areia h-full">
-              <svg viewBox="0 0 360 360" class="w-full max-w-[240px] h-auto drop-shadow-sm" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Prévia ilustrada do bem-casado personalizado">
-                <defs>
-                  <!-- Veios orgânicos do papel crepom seguindo a inclinação diagonal do modelo -->
-                  <pattern id="veios-crepom-diagonal" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
-                    <path d="M4 0 C2 9, 6 19, 3 28" fill="none" stroke="#181615" stroke-opacity="0.28" stroke-width="1.1" stroke-linecap="round" />
-                    <path d="M10 0 C12 10, 8 18, 11 28" fill="none" stroke="#181615" stroke-opacity="0.22" stroke-width="0.95" stroke-linecap="round" />
-                    <path d="M17 0 C15 8, 19 20, 16 28" fill="none" stroke="#181615" stroke-opacity="0.26" stroke-width="1.05" stroke-linecap="round" />
-                    <path d="M24 0 C26 11, 21 17, 23 28" fill="none" stroke="#181615" stroke-opacity="0.18" stroke-width="0.9" stroke-linecap="round" />
-                  </pattern>
+            <!-- Lateral Esquerda: 1 Bem-Casado Almofadado com Estrias de Crepom + Laço Sobreposto -->
+            <div class="sm:col-span-5 rounded-2xl bg-marca-branco p-4 flex flex-col items-center justify-center border border-marca-areia h-full">
+              <div class="relative w-full max-w-[190px] aspect-square flex items-center justify-center">
+                <!-- Base do Bem-Casado: quadrado com cantos ligeiramente arredondados e textura de crepom -->
+                <div
+                  id="svg-corpo-papel"
+                  class="w-full h-full rounded-[22px] textura-crepom border border-black/15 shadow-sm transition-colors duration-200"
+                  style="background-color: #FFFFFF;"
+                ></div>
 
-                  <!-- Recorte fiel ao contorno almofadado diagonal do desenho anexado -->
-                  <clipPath id="clip-bem-casado-modelo">
-                    <path d="M104 28 C142 18, 192 14, 224 22 C244 27, 256 42, 266 64 L322 192 C336 226, 344 252, 340 272 C336 290, 314 300, 276 312 C230 326, 174 338, 126 342 C104 344, 88 332, 74 312 C48 274, 24 224, 16 176 C12 152, 20 132, 26 106 C34 74, 52 50, 74 38 C84 33, 94 30, 104 28 Z" />
-                  </clipPath>
-                </defs>
+                <!-- Laço e Fitas Cruzadas 10mm (mais fino e delicado, com pernas alongadas e furos laterais) -->
+                <div
+                  id="svg-fita-10mm"
+                  class="pointer-events-none absolute inset-0"
+                  style="color: #FFFFFF;"
+                  aria-hidden="true"
+                >
+                  <!-- Fita horizontal 10mm -->
+                  <span class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[10px] textura-cetim border-y border-black/15 shadow-xs" style="background-color: currentColor;"></span>
+                  <!-- Fita vertical 10mm -->
+                  <span class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[10px] textura-cetim border-x border-black/15 shadow-xs" style="background-color: currentColor;"></span>
+                  <!-- Laço central delicado com pernas alongadas e furos laterais -->
+                  <svg viewBox="0 0 120 110" class="absolute inset-x-0 top-[14%] mx-auto w-[92%] h-[106%] drop-shadow-sm overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="brilho-cetim-10mm" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#000000" stop-opacity="0.14" />
+                        <stop offset="38%" stop-color="#FFFFFF" stop-opacity="0.34" />
+                        <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.12" />
+                        <stop offset="100%" stop-color="#000000" stop-opacity="0.16" />
+                      </linearGradient>
+                    </defs>
+                    <g fill="currentColor" stroke="#1E1B18" stroke-opacity="0.28">
+                      <path fill-rule="evenodd" d="M55 32 C30 6, 2 4, 2 27 C2 48, 30 50, 55 37 Z M43 32 C28 19, 15 19, 15 28 C15 37, 29 38, 43 34 Z" stroke-width="1.5" />
+                      <path fill-rule="evenodd" d="M65 32 C90 6, 118 4, 118 27 C118 48, 90 50, 65 37 Z M77 32 C92 19, 105 19, 105 28 C105 37, 91 38, 77 34 Z" stroke-width="1.5" />
+                      <path d="M55 37 C46 60, 29 82, 14 100 L26 105 C40 85, 53 62, 60 40 Z" stroke-width="1.4" />
+                      <path d="M65 37 C74 60, 91 82, 106 100 L94 105 C80 85, 67 62, 60 40 Z" stroke-width="1.4" />
+                      <rect x="51" y="25" width="18" height="18" rx="6" stroke-opacity="0.32" stroke-width="1.6" />
+                    </g>
+                    <!-- Camada de brilho acetinado (idêntica a .textura-cetim) -->
+                    <g fill="url(#brilho-cetim-10mm)" pointer-events="none">
+                      <path fill-rule="evenodd" d="M55 32 C30 6, 2 4, 2 27 C2 48, 30 50, 55 37 Z M43 32 C28 19, 15 19, 15 28 C15 37, 29 38, 43 34 Z" />
+                      <path fill-rule="evenodd" d="M65 32 C90 6, 118 4, 118 27 C118 48, 90 50, 65 37 Z M77 32 C92 19, 105 19, 105 28 C105 37, 91 38, 77 34 Z" />
+                      <path d="M55 37 C46 60, 29 82, 14 100 L26 105 C40 85, 53 62, 60 40 Z" />
+                      <path d="M65 37 C74 60, 91 82, 106 100 L94 105 C80 85, 67 62, 60 40 Z" />
+                      <rect x="51" y="25" width="18" height="18" rx="6" />
+                    </g>
+                  </svg>
+                </div>
 
-                <!-- Sombra suave de apoio -->
-                <ellipse cx="182" cy="336" rx="120" ry="12" fill="#28231E" opacity="0.12" />
+                <!-- Laço e Fitas Cruzadas 15mm (mais largo e encorpado, com pernas alongadas e furos laterais) -->
+                <div
+                  id="svg-fita-15mm"
+                  class="hidden pointer-events-none absolute inset-0"
+                  style="color: #FFFFFF;"
+                  aria-hidden="true"
+                >
+                  <!-- Fita horizontal mais larga -->
+                  <span class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[15px] textura-cetim border-y border-black/15 shadow-xs" style="background-color: currentColor;"></span>
+                  <!-- Fita vertical mais larga -->
+                  <span class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[15px] textura-cetim border-x border-black/15 shadow-xs" style="background-color: currentColor;"></span>
+                  <!-- Laço central encorpado com pernas alongadas e furos laterais -->
+                  <svg viewBox="0 0 120 110" class="absolute inset-x-0 top-[12%] mx-auto w-[98%] h-[112%] drop-shadow-sm overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                      <linearGradient id="brilho-cetim-15mm" x1="0%" y1="0%" x2="100%" y2="0%">
+                        <stop offset="0%" stop-color="#000000" stop-opacity="0.14" />
+                        <stop offset="38%" stop-color="#FFFFFF" stop-opacity="0.34" />
+                        <stop offset="65%" stop-color="#FFFFFF" stop-opacity="0.12" />
+                        <stop offset="100%" stop-color="#000000" stop-opacity="0.16" />
+                      </linearGradient>
+                    </defs>
+                    <g fill="currentColor" stroke="#1E1B18" stroke-opacity="0.3">
+                      <path fill-rule="evenodd" d="M53 31 C26 1, 0 2, 0 27 C0 52, 27 54, 53 39 Z M41 31 C25 18, 13 18, 13 28 C13 38, 26 39, 41 34 Z" stroke-width="1.7" />
+                      <path fill-rule="evenodd" d="M67 31 C94 1, 120 2, 120 27 C120 52, 93 54, 67 39 Z M79 31 C95 18, 107 18, 107 28 C107 38, 94 39, 79 34 Z" stroke-width="1.7" />
+                      <path d="M53 38 C42 62, 24 85, 9 103 L26 109 C41 88, 53 64, 60 42 Z" stroke-width="1.6" />
+                      <path d="M67 38 C78 62, 96 85, 111 103 L94 109 C79 88, 67 64, 60 42 Z" stroke-width="1.6" />
+                      <rect x="48" y="22" width="24" height="24" rx="8" stroke-opacity="0.34" stroke-width="1.8" />
+                    </g>
+                    <!-- Camada de brilho acetinado (idêntica a .textura-cetim) -->
+                    <g fill="url(#brilho-cetim-15mm)" pointer-events="none">
+                      <path fill-rule="evenodd" d="M53 31 C26 1, 0 2, 0 27 C0 52, 27 54, 53 39 Z M41 31 C25 18, 13 18, 13 28 C13 38, 26 39, 41 34 Z" />
+                      <path fill-rule="evenodd" d="M67 31 C94 1, 120 2, 120 27 C120 52, 93 54, 67 39 Z M79 31 C95 18, 107 18, 107 28 C107 38, 94 39, 79 34 Z" />
+                      <path d="M53 38 C42 62, 24 85, 9 103 L26 109 C41 88, 53 64, 60 42 Z" />
+                      <path d="M67 38 C78 62, 96 85, 111 103 L94 109 C79 88, 67 64, 60 42 Z" />
+                      <rect x="48" y="22" width="24" height="24" rx="8" />
+                    </g>
+                  </svg>
+                </div>
 
-                <!-- CAMADA 1: Corpo do Bem-Casado (recebe dinamicamente estadoPedido.papel.hex) -->
-                <g id="svg-grupo-papel">
-                  <path
-                    id="svg-corpo-papel"
-                    d="M104 28 C142 18, 192 14, 224 22 C244 27, 256 42, 266 64 L322 192 C336 226, 344 252, 340 272 C336 290, 314 300, 276 312 C230 326, 174 338, 126 342 C104 344, 88 332, 74 312 C48 274, 24 224, 16 176 C12 152, 20 132, 26 106 C34 74, 52 50, 74 38 C84 33, 94 30, 104 28 Z"
-                    fill="#FFFFFF"
-                    stroke="#141312"
-                    stroke-width="3"
-                    stroke-linejoin="round"
-                  />
-
-                  <!-- Veios do papel crepom e sombreamento em multiply -->
-                  <g clip-path="url(#clip-bem-casado-modelo)" style="mix-blend-mode: multiply;">
-                    <rect x="6" y="6" width="348" height="348" fill="url(#veios-crepom-diagonal)" />
-                    <!-- Sombra leve na dobra lateral esquerda -->
-                    <path d="M12 140 C36 172, 54 226, 68 302 L32 290 L10 176 Z" fill="#141312" fill-opacity="0.06" />
-                    <!-- Sombra leve na dobra inferior direita -->
-                    <path d="M236 318 C274 294, 306 266, 336 222 L344 276 L268 320 Z" fill="#141312" fill-opacity="0.07" />
-                  </g>
-
-                  <!-- Traços manuais das dobras e vincos fiéis ao modelo -->
-                  <g fill="none" stroke="#141312" stroke-linecap="round" stroke-linejoin="round" style="mix-blend-mode: multiply;">
-                    <!-- Dobra esquerda arredondada -->
-                    <path d="M36 92 C28 134, 34 188, 52 240" stroke-width="2.1" />
-                    <path d="M62 258 C78 286, 100 314, 128 334" stroke-width="1.9" />
-                    <!-- Dobra inferior direita -->
-                    <path d="M222 322 C264 304, 302 278, 326 244" stroke-width="2.1" />
-                    <!-- Vincos de crepom no topo direito -->
-                    <path d="M188 26 C198 40, 206 58, 214 78" stroke-width="1.5" stroke-opacity="0.72" />
-                    <path d="M206 24 C216 38, 224 56, 232 76" stroke-width="1.4" stroke-opacity="0.65" />
-                    <path d="M224 28 C234 42, 242 58, 248 74" stroke-width="1.35" stroke-opacity="0.6" />
-                    <!-- Vincos de crepom na face inferior esquerda -->
-                    <path d="M114 236 C126 264, 138 292, 148 318" stroke-width="1.35" stroke-opacity="0.65" />
-                    <path d="M134 228 C146 258, 158 288, 168 316" stroke-width="1.3" stroke-opacity="0.6" />
-                    <path d="M156 222 C166 250, 176 280, 186 308" stroke-width="1.3" stroke-opacity="0.58" />
-                    <path d="M84 268 C104 294, 126 316, 152 330" stroke-width="1.3" stroke-opacity="0.55" />
-                    <!-- Vincos de crepom no canto direito -->
-                    <path d="M286 164 C296 190, 304 218, 310 244" stroke-width="1.35" stroke-opacity="0.62" />
-                    <path d="M268 176 C278 202, 286 228, 292 252" stroke-width="1.3" stroke-opacity="0.56" />
-                  </g>
-                </g>
-
-                <!-- CAMADA 2: Fita de Cetim 10mm (contorno duplo definido, largura clássica) -->
-                <g id="svg-fita-10mm" fill="#FFFFFF" stroke="#141312" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
-                  <!-- Faixa vertical principal abraçando o embrulho -->
-                  <path d="M108 38 C134 54, 162 84, 182 124 C208 174, 218 238, 208 316 L236 309 C248 230, 236 166, 210 116 C188 76, 160 46, 134 30 Z" />
-                  <!-- Faixa horizontal cruzada abraçando o embrulho -->
-                  <path d="M40 218 C92 178, 168 142, 294 124 L298 140 C176 158, 102 192, 50 232 Z" />
-                  <!-- Alça esquerda (parte traseira) -->
-                  <path d="M174 122 C136 86, 86 68, 70 96 C58 118, 86 144, 170 138 Z" />
-                  <!-- Alça esquerda (frente vazada / volume) -->
-                  <path d="M174 124 C132 82, 74 62, 58 94 C44 122, 84 152, 172 140 L172 128 C104 134, 72 114, 78 98 C86 78, 134 94, 172 128 Z" />
-                  <!-- Alça direita (parte traseira) -->
-                  <path d="M196 118 C236 74, 286 48, 308 72 C322 88, 292 126, 200 134 Z" />
-                  <!-- Alça direita (frente vazada / volume) -->
-                  <path d="M196 118 C240 68, 294 38, 318 68 C334 88, 296 130, 200 136 L198 124 C272 114, 300 84, 292 72 C280 56, 236 80, 196 122 Z" />
-                  <!-- Ponta/cauda esquerda reta -->
-                  <path d="M174 136 C126 158, 78 188, 42 220 L70 236 C106 204, 144 176, 184 150 Z" />
-                  <!-- Ponta/cauda direita reta -->
-                  <path d="M196 136 C248 158, 296 192, 336 226 L310 246 C274 212, 232 180, 188 150 Z" />
-                  <!-- Nó central almofadado -->
-                  <path d="M173 117 C183 111, 194 111, 201 119 C207 127, 205 140, 197 148 C189 154, 177 152, 171 144 C167 136, 167 123, 173 117 Z" />
-                </g>
-
-                <!-- Linhas de acabamento sutil da fita 10mm (borda dupla em multiply) -->
-                <g fill="none" stroke="#141312" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round" style="mix-blend-mode: multiply; pointer-events: none;">
-                  <path d="M113 41 C138 56, 165 86, 185 125 C210 174, 220 236, 211 312" />
-                  <path d="M130 33 C155 48, 183 78, 205 117 C231 166, 243 228, 232 307" />
-                  <path d="M44 221 C95 182, 170 146, 293 128" />
-                </g>
-
-                <!-- CAMADA 3: Fita de Cetim 15mm (contorno duplo definido, visivelmente mais larga e encorpada) -->
-                <g id="svg-fita-15mm" class="hidden" fill="#FFFFFF" stroke="#141312" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
-                  <!-- Faixa vertical principal visivelmente mais larga -->
-                  <path d="M90 42 C122 58, 156 88, 180 128 C208 180, 220 242, 206 320 L262 306 C276 226, 260 162, 228 110 C202 70, 170 40, 140 24 Z" />
-                  <!-- Faixa horizontal cruzada visivelmente mais larga -->
-                  <path d="M32 210 C86 168, 166 132, 296 112 L306 150 C182 170, 106 204, 46 244 Z" />
-                  <!-- Alça esquerda (parte traseira encorpada) -->
-                  <path d="M174 118 C134 78, 78 58, 60 90 C46 116, 80 148, 170 142 Z" />
-                  <!-- Alça esquerda (frente encorpada) -->
-                  <path d="M174 120 C128 74, 66 52, 48 88 C32 120, 78 158, 172 144 L172 126 C100 134, 66 112, 72 94 C82 70, 132 88, 172 124 Z" />
-                  <!-- Alça direita (parte traseira encorpada) -->
-                  <path d="M196 114 C238 66, 294 38, 318 66 C334 86, 300 128, 200 138 Z" />
-                  <!-- Alça direita (frente encorpada) -->
-                  <path d="M196 114 C244 60, 304 28, 330 62 C346 86, 304 134, 200 140 L198 122 C276 112, 308 80, 298 66 C284 48, 238 74, 196 118 Z" />
-                  <!-- Ponta/cauda esquerda larga -->
-                  <path d="M172 134 C122 158, 72 188, 30 222 L80 254 C118 216, 152 186, 186 156 Z" />
-                  <!-- Ponta/cauda direita larga -->
-                  <path d="M196 134 C252 158, 302 194, 348 232 L304 266 C268 226, 228 190, 188 156 Z" />
-                  <!-- Nó central encorpado -->
-                  <path d="M166 110 C179 102, 197 102, 208 112 C214 122, 212 144, 202 154 C192 160, 174 158, 164 148 C158 138, 158 118, 166 110 Z" />
-                </g>
-              </svg>
+                <!-- Laço e Fitas Cruzadas 15mm (mais largo e encorpado, com pernas alongadas e furos laterais) -->
+                <div
+                  id="svg-fita-15mm"
+                  class="hidden pointer-events-none absolute inset-0"
+                  style="color: #FFFFFF;"
+                  aria-hidden="true"
+                >
+                  <!-- Fita horizontal mais larga -->
+                  <span class="absolute left-0 right-0 top-1/2 -translate-y-1/2 h-[15px] textura-cetim border-y border-black/15 shadow-xs" style="background-color: currentColor;"></span>
+                  <!-- Fita vertical mais larga -->
+                  <span class="absolute top-0 bottom-0 left-1/2 -translate-x-1/2 w-[15px] textura-cetim border-x border-black/15 shadow-xs" style="background-color: currentColor;"></span>
+                  <!-- Laço central encorpado com pernas alongadas e furos laterais -->
+                  <svg viewBox="0 0 120 110" class="absolute inset-x-0 top-[12%] mx-auto w-[98%] h-[112%] drop-shadow-sm overflow-visible" xmlns="http://www.w3.org/2000/svg">
+                    <path fill-rule="evenodd" d="M53 31 C26 1, 0 2, 0 27 C0 52, 27 54, 53 39 Z M41 31 C25 18, 13 18, 13 28 C13 38, 26 39, 41 34 Z" fill="currentColor" stroke="#1E1B18" stroke-opacity="0.3" stroke-width="1.7" />
+                    <path fill-rule="evenodd" d="M67 31 C94 1, 120 2, 120 27 C120 52, 93 54, 67 39 Z M79 31 C95 18, 107 18, 107 28 C107 38, 94 39, 79 34 Z" fill="currentColor" stroke="#1E1B18" stroke-opacity="0.3" stroke-width="1.7" />
+                    <path d="M53 38 C42 62, 24 85, 9 103 L26 109 C41 88, 53 64, 60 42 Z" fill="currentColor" stroke="#1E1B18" stroke-opacity="0.3" stroke-width="1.6" />
+                    <path d="M67 38 C78 62, 96 85, 111 103 L94 109 C79 88, 67 64, 60 42 Z" fill="currentColor" stroke="#1E1B18" stroke-opacity="0.3" stroke-width="1.6" />
+                    <rect x="48" y="22" width="24" height="24" rx="8" fill="currentColor" stroke="#1E1B18" stroke-opacity="0.34" stroke-width="1.8" />
+                  </svg>
+                </div>
+              </div>
             </div>
 
             <!-- Lateral Direita: Resumo Numérico e Cálculo dos Valores -->
@@ -871,7 +867,7 @@
                 <span id="resumo-subtotal-texto" class="font-medium text-marca-texto">R$ 300,00</span>
               </div>
               <div id="linha-desconto-degustacao" class="hidden flex justify-between items-center py-1.5 border-b border-marca-areia/70 text-emerald-700 font-semibold">
-                <span>Abatimento:</span>
+                <span>Crédito:</span>
                 <span>- R$ 42,00</span>
               </div>
               <div class="flex justify-between items-baseline pt-2">
@@ -930,12 +926,12 @@
           </p>
 
           <div class="rounded-2xl bg-marca-creme border border-marca-dourado/60 p-4 text-xs sm:text-sm text-marca-texto">
-            <strong class="text-marca-indigo">Regra de Abatimento:</strong> Ao fechar a encomenda do seu evento a partir de <strong>125 unidades</strong>, os <strong>R$ 42,00</strong> da Caixa de Degustação são <strong>100% abatidos</strong> no valor total do pedido.
+            <strong class="text-marca-indigo">Regra de Crédito:</strong> Ao fechar a encomenda do seu evento a partir de <strong>125 unidades</strong>, os <strong>R$ 42,00</strong> da Caixa de Degustação são <strong>100% convertidos em crédito</strong> no valor total do pedido.
           </div>
 
           <div class="flex flex-wrap items-baseline gap-4 pt-1">
             <span class="font-serifa text-4xl sm:text-5xl font-bold text-marca-indigo">R$ 42,00</span>
-            <span class="text-xs uppercase tracking-[0.16em] text-marca-suave">Caixa com 6 unidades &bull; Abatível no pedido</span>
+            <span class="text-xs uppercase tracking-[0.16em] text-marca-suave">Caixa com 6 unidades &bull; Crédito no pedido</span>
           </div>
 
           <div class="pt-3 grid grid-cols-1 sm:grid-cols-12 gap-3 items-end">
@@ -1105,13 +1101,13 @@
             type="button"
             class="btn-faq w-full px-6 py-5 text-left flex items-center justify-between gap-4 font-serifa text-xl sm:text-2xl text-marca-texto font-semibold"
           >
-            <span>Como funciona o abatimento da Caixa de Degustação?</span>
+            <span>Como funciona o crédito da Caixa de Degustação?</span>
             <span class="icone-faq text-marca-indigo text-xl font-sans transition-transform duration-300">+</span>
           </button>
           <div class="acordeao-conteudo">
             <div class="acordeao-interno">
               <p class="px-6 pb-5 text-sm sm:text-base text-marca-suave leading-relaxed font-light border-t border-marca-creme pt-3">
-                Você pode pedir a <strong>Caixa de Degustação com 6 unidades por R$ 42,00</strong> para provar a massa e o recheio antes de fechar. Ao confirmar a encomenda do seu evento a partir de <strong>125 unidades</strong>, os R$ 42,00 são abatidos integralmente do valor total.
+                Você pode pedir a <strong>Caixa de Degustação com 6 unidades por R$ 42,00</strong> para provar a massa e o recheio antes de fechar. Ao confirmar a encomenda do seu evento a partir de <strong>125 unidades</strong>, os R$ 42,00 são creditados integralmente no valor total.
               </p>
             </div>
           </div>
@@ -1570,12 +1566,12 @@
         linhaDesconto.classList.add('hidden');
       } else if (elegivelAbatimento) {
         statusAbatimento.className = 'text-xs font-semibold text-emerald-700 pl-7';
-        statusAbatimento.textContent = 'Abatimento integral de R$ 42,00 aplicado! Seu pedido atingiu o mínimo de 125 unidades.';
+        statusAbatimento.textContent = 'Crédito integral de R$ 42,00 aplicado! Seu pedido atingiu o mínimo de 125 unidades.';
         linhaDesconto.classList.remove('hidden');
       } else {
         const faltam = MINIMO_UNIDADES_ABATIMENTO - qtd;
         statusAbatimento.className = 'text-xs font-medium text-amber-700 pl-7';
-        statusAbatimento.textContent = `Faltam ${faltam} unidades para atingir 125 un. e liberar o abatimento de R$ 42,00.`;
+        statusAbatimento.textContent = `Faltam ${faltam} unidades para atingir 125 un. e liberar o crédito de R$ 42,00.`;
         linhaDesconto.classList.add('hidden');
       }
 
@@ -1591,14 +1587,14 @@
       document.getElementById('resumo-subtotal-texto').textContent = formatarMoeda(subtotal);
       document.getElementById('resumo-total-final').textContent = formatarMoeda(totalFinal);
 
-      // Atualizar SVG do Bem-Casado em perspectiva
+      // Atualizar Prévia do Bem-Casado (base com textura-crepom + laço 10mm/15mm)
       const corpoPapel = document.getElementById('svg-corpo-papel');
-      corpoPapel.setAttribute('fill', estadoPedido.papel.hex);
+      corpoPapel.style.backgroundColor = estadoPedido.papel.hex;
 
       const fita10 = document.getElementById('svg-fita-10mm');
       const fita15 = document.getElementById('svg-fita-15mm');
-      fita10.setAttribute('fill', estadoPedido.fita.hex);
-      fita15.setAttribute('fill', estadoPedido.fita.hex);
+      fita10.style.color = estadoPedido.fita.hex;
+      fita15.style.color = estadoPedido.fita.hex;
 
       if (largura === '15mm') {
         fita10.classList.add('hidden');
@@ -1621,7 +1617,7 @@
         `• *Papel Crepom Importado 140g:* Cód. ${estadoPedido.papel.codigo} (${estadoPedido.papel.nome})`,
         `• *Fita de Cetim:* Cód. ${estadoPedido.fita.codigo} (${estadoPedido.fita.nome}) — Largura ${largura}`,
         `• *Valor Unitário:* ${formatarMoeda(precoUnitario)}`,
-        descontoAplicado > 0 ? `• *Abatimento Caixa Degustação:* - ${formatarMoeda(descontoAplicado)}` : null,
+        descontoAplicado > 0 ? `• *Crédito Caixa Degustação:* - ${formatarMoeda(descontoAplicado)}` : null,
         `• *Total Estimado:* ${formatarMoeda(totalFinal)}`,
         '',
         'Podemos confirmar a disponibilidade para essa data?'
