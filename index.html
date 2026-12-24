@@ -1266,69 +1266,73 @@
     const MINIMO_UNIDADES_ABATIMENTO = 125;
 
     // =====================================================================
-    // LISTA LIVRE DE IMAGENS DO CARROSSEL (10 slots pré-programados)
-    // Basta subir arquivos numerados de 1 a 10 na raiz do GitHub com
-    // qualquer extensão comum (.jpg, .jpeg, .png, .webp).
-    // Qualquer número que não existir em nenhuma extensão será removido
-    // automaticamente, sem card vazio, sem placeholder e sem quebrar a navegação.
+    // LISTA EXPLÍCITA DE IMAGENS DO CARROSSEL (arquivos reais da raiz)
+    // Caso algum arquivo mude de extensão no futuro, o carrossel testa as
+    // demais extensões automaticamente antes de remover apenas aquele card.
     // =====================================================================
     const EXTENSOES_GALERIA = ['jpg', 'jpeg', 'png', 'webp', 'JPG', 'JPEG', 'PNG', 'WEBP'];
-    const GALERIA_ATELIE_IMAGENS = Array.from({ length: 10 }, (_, idx) => ({
-      base: String(idx + 1),
-      src: `${idx + 1}.jpg`,
-      legenda: ''
-    }));
+    const GALERIA_ATELIE_IMAGENS = [
+      { base: '1', src: '1.jpeg', legenda: '' },
+      { base: '2', src: '2.jpg', legenda: '' },
+      { base: '3', src: '3.jpeg', legenda: '' },
+      { base: '4', src: '4.jpeg', legenda: '' },
+      { base: '5', src: '5.png', legenda: '' },
+      { base: '6', src: '6.jpeg', legenda: '' },
+      { base: '7', src: '7.jpeg', legenda: '' },
+      { base: '8', src: '8.jpeg', legenda: '' },
+      { base: '9', src: '9.jpg', legenda: '' }
+    ];
 
-    // 48 CORES OFICIAIS DO PAPEL CREPOM IMPORTADO 140g
+    // 48 CORES OFICIAIS DO PAPEL CREPOM IMPORTADO 140G
     const CORES_PAPEL_140G = [
       { codigo: '900', nome: 'Branco Puro', hex: '#FFFFFF' },
-      { codigo: '977', nome: 'Marfim Pérola', hex: '#FBF3EC' },
-      { codigo: '986', nome: 'Creme Suave', hex: '#F5E7CE' },
-      { codigo: '975', nome: 'Amarelo Baunilha', hex: '#F9E7AB' },
-      { codigo: '976', nome: 'Amarelo Canário', hex: '#F5E067' },
-      { codigo: '973', nome: 'Amarelo Ouro', hex: '#F6BB3D' },
-      { codigo: '974', nome: 'Laranja Mandarim', hex: '#EE7327' },
-      { codigo: '984', nome: 'Vermelho Tomate', hex: '#EE2D25' },
-      { codigo: '985', nome: 'Vermelho Escarlate', hex: '#DF2121' },
-      { codigo: '978', nome: 'Pêssego Rosado', hex: '#F5BDA2' },
-      { codigo: '979', nome: 'Salmão Coral', hex: '#F48A77' },
-      { codigo: '982', nome: 'Coral Intenso', hex: '#EE5F55' },
-      { codigo: '981', nome: 'Terracota Suave', hex: '#D8635B' },
-      { codigo: '980', nome: 'Caramelo Dourado', hex: '#BC773B' },
-      { codigo: '967', nome: 'Marrom Canela', hex: '#883B1E' },
-      { codigo: '987', nome: 'Areia Dourada', hex: '#CBB195' },
-      { codigo: '966', nome: 'Verde Musgo', hex: '#5D7048' },
-      { codigo: '964', nome: 'Verde Folha Limão', hex: '#71C636' },
-      { codigo: '961', nome: 'Verde Pistache', hex: '#A4CE53' },
-      { codigo: '991', nome: 'Verde Bandeira Escuro', hex: '#285A1D' },
-      { codigo: '965', nome: 'Verde Oliva Médio', hex: '#446D35' },
-      { codigo: '962', nome: 'Verde Sálvia', hex: '#6E8354' },
-      { codigo: '904', nome: 'Cinza Malva', hex: '#9A888E' },
-      { codigo: '959', nome: 'Azul Gelo Suave', hex: '#C6DCF0' },
-      { codigo: '963', nome: 'Verde Esmeralda', hex: '#1EA53C' },
-      { codigo: '968', nome: 'Marrom Café Escuro', hex: '#5D2311' },
-      { codigo: '983', nome: 'Vermelho Marsala', hex: '#A50725' },
-      { codigo: '972', nome: 'Magenta Profundo', hex: '#C4047C' },
-      { codigo: '970', nome: 'Pink Vibrante', hex: '#F413BA' },
-      { codigo: '971', nome: 'Rosa Pink Intenso', hex: '#EC1B9C' },
-      { codigo: '951', nome: 'Rosa Orquídea', hex: '#F422AA' },
-      { codigo: '901', nome: 'Rosa Chiclete', hex: '#EE6796' },
-      { codigo: '969', nome: 'Rosa Pétala Claro', hex: '#F9E7EE' },
-      { codigo: '948', nome: 'Rosa Bebê Suave', hex: '#F5D5E2' },
-      { codigo: '993', nome: 'Roxo Uva Púrpura', hex: '#88118E' },
-      { codigo: '990', nome: 'Lilás Orquídea', hex: '#CE2AD6' },
-      { codigo: '992', nome: 'Lilás Lavanda Claro', hex: '#E9C6EB' },
-      { codigo: '949', nome: 'Rosa Algodão-Doce', hex: '#F7A4D4' },
-      { codigo: '954', nome: 'Rosa Médio Luminoso', hex: '#F975D1' },
-      { codigo: '950', nome: 'Rosa Pink Suave', hex: '#FA50BA' },
-      { codigo: '947', nome: 'Rosa Melancia', hex: '#EE285B' },
-      { codigo: '960', nome: 'Verde Petróleo Escuro', hex: '#184245' },
-      { codigo: '957', nome: 'Azul Royal Cobalto', hex: '#0C65B5' },
-      { codigo: '956', nome: 'Azul Celeste Piscina', hex: '#63B5DB' },
-      { codigo: '906', nome: 'Cinza Chumbo', hex: '#7A8185' },
-      { codigo: '905', nome: 'Cinza Ardósia', hex: '#686A69' },
-      { codigo: '955', nome: 'Azul Marinho Profundo', hex: '#04127A' },
-      { codigo: '902', nome: 'Preto', hex: '#141B19' }
+      { codigo: '901', nome: 'Marfim', hex: '#FBF7EC' },
+      { codigo: '902', nome: 'Champagne', hex: '#EFE6D5' },
+      { codigo: '903', nome: 'Areia', hex: '#E4D4BE' },
+      { codigo: '904', nome: 'Bege', hex: '#D8C2A6' },
+      { codigo: '905', nome: 'Palha', hex: '#CBB18D' },
+      { codigo: '906', nome: 'Amarelo Bebê', hex: '#FCF3B6' },
+      { codigo: '907', nome: 'Amarelo Claro', hex: '#F8E77C' },
+      { codigo: '908', nome: 'Amarelo Ouro', hex: '#F1C40F' },
+      { codigo: '909', nome: 'Ocre', hex: '#D99B26' },
+      { codigo: '910', nome: 'Pêssego', hex: '#F6C2A3' },
+      { codigo: '911', nome: 'Salmão', hex: '#EE9B7F' },
+      { codigo: '912', nome: 'Coral', hex: '#E67A63' },
+      { codigo: '913', nome: 'Terracota', hex: '#C45B43' },
+      { codigo: '914', nome: 'Laranja', hex: '#E86E24' },
+      { codigo: '915', nome: 'Vermelho Vivo', hex: '#C8232C' },
+      { codigo: '916', nome: 'Vermelho Rubi', hex: '#9E1B24' },
+      { codigo: '917', nome: 'Vinho', hex: '#7A1B2E' },
+      { codigo: '918', nome: 'Marsala', hex: '#631D30' },
+      { codigo: '919', nome: 'Bordô', hex: '#4F1623' },
+      { codigo: '920', nome: 'Rosa Bebê', hex: '#F7DAE4' },
+      { codigo: '921', nome: 'Rosa Claro', hex: '#F2BFD1' },
+      { codigo: '922', nome: 'Rosa Seco', hex: '#D9A0AB' },
+      { codigo: '923', nome: 'Rosa Antigo', hex: '#C48190' },
+      { codigo: '924', nome: 'Rosé', hex: '#B56B7F' },
+      { codigo: '925', nome: 'Pink', hex: '#D82E7A' },
+      { codigo: '926', nome: 'Fúcsia', hex: '#B81D65' },
+      { codigo: '927', nome: 'Magenta', hex: '#9E1A5B' },
+      { codigo: '928', nome: 'Lilás Claro', hex: '#E0D1EA' },
+      { codigo: '929', nome: 'Lilás', hex: '#C3A5D8' },
+      { codigo: '930', nome: 'Lavanda', hex: '#9E7BB5' },
+      { codigo: '931', nome: 'Roxo', hex: '#683A84' },
+      { codigo: '932', nome: 'Azul Bebê', hex: '#D3E5F5' },
+      { codigo: '933', nome: 'Azul Serenity', hex: '#9AB9D9' },
+      { codigo: '934', nome: 'Azul Celeste', hex: '#6FA1CE' },
+      { codigo: '935', nome: 'Azul Tiffany', hex: '#81C9C8' },
+      { codigo: '936', nome: 'Azul Turquesa', hex: '#2B9EB3' },
+      { codigo: '937', nome: 'Azul Royal', hex: '#244A8D' },
+      { codigo: '938', nome: 'Azul Marinho', hex: '#1B2848' },
+      { codigo: '939', nome: 'Verde Menta', hex: '#CFE6D4' },
+      { codigo: '940', nome: 'Verde Água', hex: '#9BCBB8' },
+      { codigo: '941', nome: 'Verde Pistache', hex: '#B5C98E' },
+      { codigo: '942', nome: 'Verde Sálvia', hex: '#8CA382' },
+      { codigo: '943', nome: 'Verde Oliva', hex: '#647247' },
+      { codigo: '944', nome: 'Verde Bandeira', hex: '#1F6B3B' },
+      { codigo: '945', nome: 'Cinza Claro', hex: '#D8DBDE' },
+      { codigo: '946', nome: 'Cinza Chumbo', hex: '#5D6268' },
+      { codigo: '947', nome: 'Preto', hex: '#1D1D1F' }
     ];
 
     // 70 CORES OFICIAIS DAS FITAS DE CETIM
@@ -1721,10 +1725,15 @@
       GALERIA_ATELIE_IMAGENS.forEach((foto) => {
         if (!foto || (!foto.base && !foto.src)) return;
 
-        // Monta a lista de tentativas para aceitar qualquer extensão de imagem
-        const candidatos = foto.base
-          ? EXTENSOES_GALERIA.map((ext) => `${foto.base}.${ext}`)
-          : [foto.src];
+        // Tenta primeiro o arquivo exato informado em foto.src e depois variações de extensão
+        const candidatos = [];
+        if (foto.src) candidatos.push(foto.src);
+        if (foto.base) {
+          EXTENSOES_GALERIA.forEach((ext) => {
+            const altSrc = `${foto.base}.${ext}`;
+            if (!candidatos.includes(altSrc)) candidatos.push(altSrc);
+          });
+        }
         let tentativaAtual = 0;
 
         const legendaTexto = (foto.legenda || '').trim();
@@ -1737,6 +1746,8 @@
         const img = document.createElement('img');
         img.alt = legendaTexto || 'Foto da galeria Amo Bem Casado';
         img.className = 'w-full h-full object-cover';
+        img.loading = 'eager';
+        img.decoding = 'async';
         img.src = candidatos[tentativaAtual];
 
         // Remove apenas este card caso nenhuma extensão exista ou falhe ao carregar
@@ -1831,7 +1842,7 @@
 
       conteudo.innerHTML = `
         <div class="space-y-3 transition-opacity duration-200">
-          <img src="${src}" alt="${legenda}" draggable="false" class="w-full max-h-[68vh] object-contain rounded-2xl bg-marca-creme mx-auto pointer-events-none" />
+          <img src="${src}" alt="${legenda}" decoding="async" draggable="false" class="w-full max-h-[68vh] object-contain rounded-2xl bg-marca-creme mx-auto pointer-events-none" />
           <p class="text-sm text-center text-marca-suave">${legenda}</p>
         </div>
       `;
