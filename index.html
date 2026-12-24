@@ -366,17 +366,17 @@
         Confeitaria Artesanal &bull; Mogi das Cruzes - SP
       </span>
 
-      <!-- Quadro Branco Translúcido com Bordas Arredondadas (20% branco, sem efeito de vidro) -->
-      <div class="bg-white/20 rounded-[2rem] px-6 py-6 sm:px-12 sm:py-8 shadow-sm mb-6 max-w-3xl">
-        <h1 class="font-serifa text-4xl sm:text-6xl lg:text-[62px] font-medium text-marca-texto leading-[1.08] tracking-tight mb-2">
-          Bem-casados artesanais sob encomenda
+      <!-- Quadro Branco com Alto Contraste e Bordas Arredondadas -->
+      <div class="bg-white/70 border border-marca-areia/70 rounded-[2rem] px-6 py-6 sm:px-12 sm:py-8 shadow-md mb-6 max-w-3xl">
+        <h1 class="font-serifa text-[34px] sm:text-6xl lg:text-[64px] font-semibold text-[#1B1410] leading-[1.08] tracking-tight mb-2">
+          Bem-casados artesanais para casamentos e eventos
         </h1>
 
-        <p class="font-serifa italic text-2xl sm:text-3xl text-marca-indigo font-normal mb-4">
-          Mogi das Cruzes e Região
+        <p class="font-serifa italic text-2xl sm:text-3xl text-marca-indigo font-semibold mb-4">
+          Mogi das Cruzes e Região &bull; Produção sob encomenda
         </p>
 
-        <p class="text-base sm:text-lg text-marca-suave max-w-2xl mx-auto leading-relaxed font-normal">
+        <p class="text-base sm:text-xl text-[#28231E] max-w-2xl mx-auto leading-relaxed font-medium">
           Monte seu pedido na tela e veja o valor na hora — sem compromisso.
         </p>
       </div>
@@ -736,67 +736,118 @@
 
           <!-- Contêiner Duplo: Ilustração à Esquerda + Cálculo dos Valores à Direita -->
           <div class="grid grid-cols-1 sm:grid-cols-12 gap-5 items-center">
-            <!-- Lateral Esquerda: Ilustração Dinâmica em Perspectiva do Bem-Casado -->
+            <!-- Lateral Esquerda: Ilustração Dinâmica Fiel ao Modelo desenho bem casado.webp -->
             <div class="sm:col-span-5 rounded-2xl bg-marca-branco p-3.5 flex flex-col items-center justify-center border border-marca-areia h-full">
-              <svg viewBox="0 0 360 310" class="w-full max-w-[215px] h-auto drop-shadow-xs" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Prévia ilustrada do bem-casado personalizado">
+              <svg viewBox="0 0 360 360" class="w-full max-w-[240px] h-auto drop-shadow-sm" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Prévia ilustrada do bem-casado personalizado">
                 <defs>
-                  <!-- Textura de veios do papel crepom alinhados à perspectiva -->
-                  <pattern id="veios-crepom-perspectiva" width="28" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(-14)">
-                    <path d="M0 3 Q7 1.5 14 3 T28 3" fill="none" stroke="#1E1A17" stroke-opacity="0.14" stroke-width="1.1" stroke-linecap="round" />
-                    <path d="M3 9 Q10 10.5 17 9 T31 9" fill="none" stroke="#1E1A17" stroke-opacity="0.11" stroke-width="1" stroke-linecap="round" />
+                  <!-- Veios orgânicos do papel crepom seguindo a inclinação diagonal do modelo -->
+                  <pattern id="veios-crepom-diagonal" width="28" height="28" patternUnits="userSpaceOnUse" patternTransform="rotate(-24)">
+                    <path d="M4 0 C2 9, 6 19, 3 28" fill="none" stroke="#181615" stroke-opacity="0.28" stroke-width="1.1" stroke-linecap="round" />
+                    <path d="M10 0 C12 10, 8 18, 11 28" fill="none" stroke="#181615" stroke-opacity="0.22" stroke-width="0.95" stroke-linecap="round" />
+                    <path d="M17 0 C15 8, 19 20, 16 28" fill="none" stroke="#181615" stroke-opacity="0.26" stroke-width="1.05" stroke-linecap="round" />
+                    <path d="M24 0 C26 11, 21 17, 23 28" fill="none" stroke="#181615" stroke-opacity="0.18" stroke-width="0.9" stroke-linecap="round" />
                   </pattern>
-                  <clipPath id="clip-corpo-bem-casado">
-                    <path d="M56 128 C78 104, 152 84, 212 84 C246 84, 286 112, 304 148 C318 176, 324 206, 316 226 C308 242, 240 264, 162 276 C128 281, 108 274, 88 250 C62 220, 34 196, 32 174 C30 156, 40 142, 56 128 Z" />
+
+                  <!-- Recorte fiel ao contorno almofadado diagonal do desenho anexado -->
+                  <clipPath id="clip-bem-casado-modelo">
+                    <path d="M104 28 C142 18, 192 14, 224 22 C244 27, 256 42, 266 64 L322 192 C336 226, 344 252, 340 272 C336 290, 314 300, 276 312 C230 326, 174 338, 126 342 C104 344, 88 332, 74 312 C48 274, 24 224, 16 176 C12 152, 20 132, 26 106 C34 74, 52 50, 74 38 C84 33, 94 30, 104 28 Z" />
                   </clipPath>
                 </defs>
 
-                <!-- Sombra suave na base -->
-                <ellipse cx="182" cy="272" rx="126" ry="15" fill="#28231E" opacity="0.10" />
+                <!-- Sombra suave de apoio -->
+                <ellipse cx="182" cy="336" rx="120" ry="12" fill="#28231E" opacity="0.12" />
 
-                <!-- Corpo principal do Bem-Casado (Cor do Papel Crepom 140g) -->
+                <!-- CAMADA 1: Corpo do Bem-Casado (recebe dinamicamente estadoPedido.papel.hex) -->
                 <g id="svg-grupo-papel">
                   <path
                     id="svg-corpo-papel"
-                    d="M56 128 C78 104, 152 84, 212 84 C246 84, 286 112, 304 148 C318 176, 324 206, 316 226 C308 242, 240 264, 162 276 C128 281, 108 274, 88 250 C62 220, 34 196, 32 174 C30 156, 40 142, 56 128 Z"
+                    d="M104 28 C142 18, 192 14, 224 22 C244 27, 256 42, 266 64 L322 192 C336 226, 344 252, 340 272 C336 290, 314 300, 276 312 C230 326, 174 338, 126 342 C104 344, 88 332, 74 312 C48 274, 24 224, 16 176 C12 152, 20 132, 26 106 C34 74, 52 50, 74 38 C84 33, 94 30, 104 28 Z"
                     fill="#FFFFFF"
-                    stroke="#28231E"
-                    stroke-width="2.4"
+                    stroke="#141312"
+                    stroke-width="3"
                     stroke-linejoin="round"
                   />
 
-                  <!-- Veios orgânicos do papel crepom dentro do contorno -->
-                  <g clip-path="url(#clip-corpo-bem-casado)">
-                    <rect x="20" y="75" width="315" height="215" fill="url(#veios-crepom-perspectiva)" />
-                    <path d="M32 174 C52 192, 82 222, 106 274 L84 266 L30 190 Z" fill="#000000" fill-opacity="0.05" />
-                    <path d="M214 265 C255 245, 290 218, 316 186 L322 228 L252 260 Z" fill="#000000" fill-opacity="0.06" />
+                  <!-- Veios do papel crepom e sombreamento em multiply -->
+                  <g clip-path="url(#clip-bem-casado-modelo)" style="mix-blend-mode: multiply;">
+                    <rect x="6" y="6" width="348" height="348" fill="url(#veios-crepom-diagonal)" />
+                    <!-- Sombra leve na dobra lateral esquerda -->
+                    <path d="M12 140 C36 172, 54 226, 68 302 L32 290 L10 176 Z" fill="#141312" fill-opacity="0.06" />
+                    <!-- Sombra leve na dobra inferior direita -->
+                    <path d="M236 318 C274 294, 306 266, 336 222 L344 276 L268 320 Z" fill="#141312" fill-opacity="0.07" />
                   </g>
 
-                  <!-- Linhas de dobradura características do embrulho artesanal -->
-                  <path d="M56 128 C48 152, 54 182, 66 196 C82 214, 96 244, 106 274" fill="none" stroke="#28231E" stroke-width="2.1" stroke-linecap="round" />
-                  <path d="M66 196 C80 200, 96 203, 112 204" fill="none" stroke="#28231E" stroke-width="1.9" stroke-linecap="round" />
-                  <path d="M308 168 C296 196, 258 232, 212 266" fill="none" stroke="#28231E" stroke-width="2.1" stroke-linecap="round" />
+                  <!-- Traços manuais das dobras e vincos fiéis ao modelo -->
+                  <g fill="none" stroke="#141312" stroke-linecap="round" stroke-linejoin="round" style="mix-blend-mode: multiply;">
+                    <!-- Dobra esquerda arredondada -->
+                    <path d="M36 92 C28 134, 34 188, 52 240" stroke-width="2.1" />
+                    <path d="M62 258 C78 286, 100 314, 128 334" stroke-width="1.9" />
+                    <!-- Dobra inferior direita -->
+                    <path d="M222 322 C264 304, 302 278, 326 244" stroke-width="2.1" />
+                    <!-- Vincos de crepom no topo direito -->
+                    <path d="M188 26 C198 40, 206 58, 214 78" stroke-width="1.5" stroke-opacity="0.72" />
+                    <path d="M206 24 C216 38, 224 56, 232 76" stroke-width="1.4" stroke-opacity="0.65" />
+                    <path d="M224 28 C234 42, 242 58, 248 74" stroke-width="1.35" stroke-opacity="0.6" />
+                    <!-- Vincos de crepom na face inferior esquerda -->
+                    <path d="M114 236 C126 264, 138 292, 148 318" stroke-width="1.35" stroke-opacity="0.65" />
+                    <path d="M134 228 C146 258, 158 288, 168 316" stroke-width="1.3" stroke-opacity="0.6" />
+                    <path d="M156 222 C166 250, 176 280, 186 308" stroke-width="1.3" stroke-opacity="0.58" />
+                    <path d="M84 268 C104 294, 126 316, 152 330" stroke-width="1.3" stroke-opacity="0.55" />
+                    <!-- Vincos de crepom no canto direito -->
+                    <path d="M286 164 C296 190, 304 218, 310 244" stroke-width="1.35" stroke-opacity="0.62" />
+                    <path d="M268 176 C278 202, 286 228, 292 252" stroke-width="1.3" stroke-opacity="0.56" />
+                  </g>
                 </g>
 
-                <!-- Fita de Cetim 10mm (Padrão) -->
-                <g id="svg-fita-10mm" fill="#FFFFFF" stroke="#28231E" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-                  <path d="M132 100 C158 104, 184 114, 198 134 C216 160, 224 206, 214 265 L227 261 C237 202, 229 156, 211 130 C197 110, 171 100, 145 96 Z" />
-                  <path d="M126 150 C156 136, 198 122, 248 112 L255 119 C205 130, 163 144, 133 158 Z" />
-                  <path d="M178 126 C140 94, 86 68, 72 90 C60 109, 96 135, 174 134 L176 128 C112 126, 82 108, 88 96 C96 82, 142 104, 176 130 Z" />
-                  <path d="M188 124 C214 82, 254 52, 272 68 C286 81, 260 116, 192 132 L190 126 C246 112, 266 86, 258 76 C248 65, 216 90, 190 128 Z" />
-                  <path d="M174 132 C136 144, 102 158, 72 175 L76 189 C106 171, 140 156, 178 142 Z" />
-                  <path d="M192 132 C232 136, 274 146, 314 162 L306 172 C268 157, 228 147, 190 142 Z" />
-                  <path d="M173 122 C179 118, 189 118, 193 123 C196 129, 195 139, 190 143 C184 146, 176 145, 173 140 C170 135, 170 126, 173 122 Z" />
+                <!-- CAMADA 2: Fita de Cetim 10mm (contorno duplo definido, largura clássica) -->
+                <g id="svg-fita-10mm" fill="#FFFFFF" stroke="#141312" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round">
+                  <!-- Faixa vertical principal abraçando o embrulho -->
+                  <path d="M108 38 C134 54, 162 84, 182 124 C208 174, 218 238, 208 316 L236 309 C248 230, 236 166, 210 116 C188 76, 160 46, 134 30 Z" />
+                  <!-- Faixa horizontal cruzada abraçando o embrulho -->
+                  <path d="M40 218 C92 178, 168 142, 294 124 L298 140 C176 158, 102 192, 50 232 Z" />
+                  <!-- Alça esquerda (parte traseira) -->
+                  <path d="M174 122 C136 86, 86 68, 70 96 C58 118, 86 144, 170 138 Z" />
+                  <!-- Alça esquerda (frente vazada / volume) -->
+                  <path d="M174 124 C132 82, 74 62, 58 94 C44 122, 84 152, 172 140 L172 128 C104 134, 72 114, 78 98 C86 78, 134 94, 172 128 Z" />
+                  <!-- Alça direita (parte traseira) -->
+                  <path d="M196 118 C236 74, 286 48, 308 72 C322 88, 292 126, 200 134 Z" />
+                  <!-- Alça direita (frente vazada / volume) -->
+                  <path d="M196 118 C240 68, 294 38, 318 68 C334 88, 296 130, 200 136 L198 124 C272 114, 300 84, 292 72 C280 56, 236 80, 196 122 Z" />
+                  <!-- Ponta/cauda esquerda reta -->
+                  <path d="M174 136 C126 158, 78 188, 42 220 L70 236 C106 204, 144 176, 184 150 Z" />
+                  <!-- Ponta/cauda direita reta -->
+                  <path d="M196 136 C248 158, 296 192, 336 226 L310 246 C274 212, 232 180, 188 150 Z" />
+                  <!-- Nó central almofadado -->
+                  <path d="M173 117 C183 111, 194 111, 201 119 C207 127, 205 140, 197 148 C189 154, 177 152, 171 144 C167 136, 167 123, 173 117 Z" />
                 </g>
 
-                <!-- Fita de Cetim 15mm (Mais larga e encorpada) -->
-                <g id="svg-fita-15mm" class="hidden" fill="#FFFFFF" stroke="#28231E" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round">
-                  <path d="M126 101 C154 106, 182 116, 196 136 C214 162, 222 208, 211 266 L231 260 C241 200, 233 153, 214 126 C199 106, 170 96, 142 92 Z" />
-                  <path d="M122 147 C154 132, 198 118, 250 108 L260 119 C208 130, 164 145, 132 160 Z" />
-                  <path d="M178 124 C138 88, 78 60, 64 86 C51 110, 92 140, 174 137 L176 128 C110 128, 78 108, 84 93 C93 76, 142 100, 176 129 Z" />
-                  <path d="M188 122 C216 76, 260 44, 280 63 C296 79, 266 120, 192 135 L190 126 C248 112, 270 83, 261 72 C249 59, 216 86, 190 127 Z" />
-                  <path d="M173 130 C134 142, 98 157, 68 175 L74 195 C106 176, 142 160, 179 145 Z" />
-                  <path d="M192 130 C234 134, 278 145, 320 162 L308 177 C268 161, 226 150, 189 144 Z" />
-                  <path d="M170 119 C178 114, 191 114, 196 121 C200 128, 198 141, 192 146 C185 150, 174 149, 170 142 C166 135, 166 124, 170 119 Z" />
+                <!-- Linhas de acabamento sutil da fita 10mm (borda dupla em multiply) -->
+                <g fill="none" stroke="#141312" stroke-opacity="0.45" stroke-width="1" stroke-linecap="round" style="mix-blend-mode: multiply; pointer-events: none;">
+                  <path d="M113 41 C138 56, 165 86, 185 125 C210 174, 220 236, 211 312" />
+                  <path d="M130 33 C155 48, 183 78, 205 117 C231 166, 243 228, 232 307" />
+                  <path d="M44 221 C95 182, 170 146, 293 128" />
+                </g>
+
+                <!-- CAMADA 3: Fita de Cetim 15mm (contorno duplo definido, visivelmente mais larga e encorpada) -->
+                <g id="svg-fita-15mm" class="hidden" fill="#FFFFFF" stroke="#141312" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">
+                  <!-- Faixa vertical principal visivelmente mais larga -->
+                  <path d="M90 42 C122 58, 156 88, 180 128 C208 180, 220 242, 206 320 L262 306 C276 226, 260 162, 228 110 C202 70, 170 40, 140 24 Z" />
+                  <!-- Faixa horizontal cruzada visivelmente mais larga -->
+                  <path d="M32 210 C86 168, 166 132, 296 112 L306 150 C182 170, 106 204, 46 244 Z" />
+                  <!-- Alça esquerda (parte traseira encorpada) -->
+                  <path d="M174 118 C134 78, 78 58, 60 90 C46 116, 80 148, 170 142 Z" />
+                  <!-- Alça esquerda (frente encorpada) -->
+                  <path d="M174 120 C128 74, 66 52, 48 88 C32 120, 78 158, 172 144 L172 126 C100 134, 66 112, 72 94 C82 70, 132 88, 172 124 Z" />
+                  <!-- Alça direita (parte traseira encorpada) -->
+                  <path d="M196 114 C238 66, 294 38, 318 66 C334 86, 300 128, 200 138 Z" />
+                  <!-- Alça direita (frente encorpada) -->
+                  <path d="M196 114 C244 60, 304 28, 330 62 C346 86, 304 134, 200 140 L198 122 C276 112, 308 80, 298 66 C284 48, 238 74, 196 118 Z" />
+                  <!-- Ponta/cauda esquerda larga -->
+                  <path d="M172 134 C122 158, 72 188, 30 222 L80 254 C118 216, 152 186, 186 156 Z" />
+                  <!-- Ponta/cauda direita larga -->
+                  <path d="M196 134 C252 158, 302 194, 348 232 L304 266 C268 226, 228 190, 188 156 Z" />
+                  <!-- Nó central encorpado -->
+                  <path d="M166 110 C179 102, 197 102, 208 112 C214 122, 212 144, 202 154 C192 160, 174 158, 164 148 C158 138, 158 118, 166 110 Z" />
                 </g>
               </svg>
             </div>
